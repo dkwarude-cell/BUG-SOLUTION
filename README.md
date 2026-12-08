@@ -11,6 +11,7 @@
 | [Zensar_zenB-0_Pitch.pptx](Zensar_zenB-0_Pitch.pptx) | 10-slide deck in a light corporate theme. Slide 2 maps every client ask to the slide that answers it. Costs are in USD and INR (₹88 = US$1). Speaker notes = script |
 | [docs/zenB-0_Presentation_Script.pdf](docs/zenB-0_Presentation_Script.pdf) · [SCRIPT.md](SCRIPT.md) | 10-minute script (10:00, balanced across all five) with presenter and timing per slide |
 | [docs/zenB-0_Accuracy_and_CrossQuestions.pdf](docs/zenB-0_Accuracy_and_CrossQuestions.pdf) | Accuracy targets, prototype results, 23 cross-questions with answers |
+| [docs/zenB-0_Project_Flow.pdf](docs/zenB-0_Project_Flow.pdf) | One-page project flow: work-item pipeline, engagement flow, client needs, key numbers |
 | [prototype/index.html](prototype/index.html) | Working prototype: open it in any browser; offline, no install |
 | [deck-src/](deck-src/) | Deck generator (`build.js`, `script.js`, screenshots) |
 
