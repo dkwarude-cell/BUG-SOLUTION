@@ -1,80 +1,136 @@
 # zenB-0: presentation script (10 minutes)
 
-10 slides, about 9:50 spoken. Speak at about 130 words per minute. The same text is in the PowerPoint speaker notes.
+10 slides, 10:00 total, about 1417 words at ~140 words per minute. Each slide is narrated in its on-screen order (left to right, top to bottom). The same text is in the PowerPoint speaker notes.
 
-| # | Slide | Presenter | Time |
-|---|---|---|---|
-| 1 | Title | Deepak Warude | 0:15 |
-| 2 | Problem statement | Deepak Warude | 0:45 |
-| 3 | Solution | Sharvil Barhanpure | 1:00 |
-| 4 | Architecture | Tejas Ghoti | 1:15 |
-| 5 | Live demo and speed | Sharvil → Kishor | 1:45 |
-| 6 | Trust Layer | Kishor | 1:00 |
-| 7 | Evidence and measures | Abhishek | 1:00 |
-| 8 | Ownership, needs and roadmap | Abhishek | 1:00 |
-| 9 | Cost and business model | Abhishek → Deepak | 1:00 |
-| 10 | Competition and the ask | Deepak Warude | 0:50 |
+## Speaking time per person
+
+| Presenter | Slides | Speaking time |
+|---|---|---|
+| Deepak Warude | 1, 2, 10 | 1:50 |
+| Sharvil Barhanpure | 3, 5 | 2:00 |
+| Tejas Ghoti | 4, 8 | 2:00 |
+| Kishor | 5, 6, 7 | 2:00 |
+| Abhishek | 7, 8, 9 | 2:10 |
+
+## Running order
+
+| # | Slide | Presenter | Time | Clock |
+|---|---|---|---|---|
+| 1 | Title | Deepak Warude | 0:15 | 0:15 |
+| 2 | Problem statement | Deepak Warude | 0:55 | 1:10 |
+| 3 | Solution: seven agents | Sharvil Barhanpure | 1:05 | 2:15 |
+| 4 | Architecture | Tejas Ghoti | 1:25 | 3:40 |
+| 5 | Live demo and speed | Sharvil → Kishor | 1:35 | 5:15 |
+| 6 | Trust Layer | Kishor | 0:55 | 6:10 |
+| 7 | Evidence and measures | Kishor → Abhishek | 1:00 | 7:10 |
+| 8 | Ownership, needs and roadmap | Abhishek → Tejas | 1:10 | 8:20 |
+| 9 | Cost and business model | Abhishek | 1:00 | 9:20 |
+| 10 | Competition and the ask | Deepak Warude | 0:40 | 10:00 |
 
 ## Slide 1: Title
 **Deepak Warude · 0:15**
 
-Good afternoon. We are Team zenB-0: Deepak, Tejas, Sharvil, Kishor and Abhishek. In ten minutes we will show how AI can shift quality left, safely and measurably.
+Good afternoon. We are Team zenB-0: Deepak, Tejas, Sharvil, Kishor and Abhishek. Our proposal is zenB-0: shift quality left with governed AI, from the first requirement to verifiable evidence. On the right is our working prototype, which we will demo shortly.
 
 ## Slide 2: Problem statement
-**Deepak Warude · 0:45**
+**Deepak Warude · 0:55**
 
-The brief: use AI to bring better quality by doing left-shift. Why it matters: a defect found in production costs about thirty times more than the same defect found at the requirement stage.
-The table answers your seven asks. We own quality with KPIs in the SOW. An AI gate checks every story, AI-generated tests run in every pull request, evidence sits in a tamper-proof ledger, and we scale from two squads to the enterprise in a year. The right column shows where each answer is proven. Sharvil.
+On the left is the brief you gave us: "Use AI to bring better quality by doing left-shift." Below it is why it matters: a defect found in production costs about thirty times more to fix than the same defect found at the requirement stage.
 
-## Slide 3: Solution
-**Sharvil Barhanpure · 1:00**
+The table lists your seven asks, our one-line answer to each, and the slide where we prove it. Ownership: KPIs in the SOW, with our fees at risk. Quality earlier: an AI gate on every story. Stronger engineering tests: AI-generated tests in every pull request. Visible evidence: a hash-chained ledger that works with any tool. Measures: seven KPIs on a live dashboard. Your inputs: access, SME time, data and a sponsor. Scale: two squads, then ten, then all squads within twelve months. The last row covers speed, AI security, cost and competition. Sharvil will show the solution.
 
-zenB-0 puts one AI agent at every SDLC stage.
-The Requirement Agent scores each story for ambiguity and missing NFRs and sends questions to the Product Owner before the sprint starts. The Design Review Agent checks OpenAPI specs against the OWASP API Top 10. The Dev-Test Agent writes unit tests for every pull request. The Integration Agent generates API and Pact contract tests. The Automation Agent produces Playwright scripts and quarantines flaky tests. The Release Gate Agent makes the go/no-go call with evidence. The Learn-Right Agent turns every production incident into a new test, which closes the loop.
-The rule along the bottom: every AI output passes the Trust Layer and a human approval before it is accepted. Tejas.
+## Slide 3: Solution: seven agents
+**Sharvil Barhanpure · 1:05**
+
+zenB-0 places one AI agent at each stage of the SDLC. Reading left to right:
+
+One, Requirements: the Requirement Agent scores every story and sends clarifying questions to the Product Owner before the sprint starts.
+
+Two, Design: the Design Review Agent checks API specs against the OWASP API Top 10.
+
+Three, Develop: the Dev-Test Agent writes unit tests for every pull request.
+
+Four, Integration: the API and Integration Agent generates API tests and Pact contract tests.
+
+Five, Automation: the Automation Agent produces Playwright scripts and quarantines flaky tests.
+
+Six, Release: the Release Gate Agent makes the go/no-go call, backed by evidence.
+
+Seven, Production: the Learn-Right Agent turns every incident into a new test. That is the loop you see underneath: production feeds back into requirements.
+
+The bar at the bottom is our rule: every AI output passes the Trust Layer, then a human approval, and only then is it written to the Evidence Ledger. Tejas, the architecture.
 
 ## Slide 4: Architecture
-**Tejas Ghoti · 1:15**
+**Tejas Ghoti · 1:25**
 
-Read it left to right. The inputs are what teams already produce: stories, code and PRs, API specs and production telemetry.
-In the centre is a LangGraph state machine, the engine from my scale0 project, which won the Cummins AI hackathon. Agents are nodes with typed state. A failure is retried with the error fed back, and after three strikes it goes to a human.
-The Trust Layer wraps every model call: on the way in it redacts PII and blocks prompt injection; on the way out it checks grounding and runs the generated code. Below, the model gateway uses a private LLM in your tenant and sends routine work to small models to control cost.
-A human approves the work, and the results land in quality gates, the Evidence Ledger and dashboards. The dashed loop feeds production learning back into tests. Agents run statelessly on Kubernetes, so it scales horizontally.
+Read the diagram from left to right.
+
+Inputs: user stories from Jira or Azure DevOps, code and pull requests from GitHub, API specs in OpenAPI, and production logs and incidents. These are artefacts teams already create, so nobody changes tools.
+
+In the centre is the orchestration layer: a LangGraph state machine, the same engine I built for scale0, which won the Cummins AI hackathon. The seven agents are nodes in this graph. If an agent's output fails a check, it is retried with the error fed back; after three strikes it goes to a human.
+
+The amber bands are the Trust Layer. On the way in it redacts PII and secrets and blocks prompt injection. On the way out it checks grounding, runs the generated code to verify it, and applies policy.
+
+Below is the model gateway: a private LLM inside your tenant, a router that sends routine work to small models to save cost, and retrieval over your own artefacts.
+
+Then human approval, and the three outputs: quality gates, the Evidence Ledger and dashboards. The dashed line is the learn-right loop. Agents run as stateless workers on Kubernetes, so the platform scales horizontally. Sharvil, the demo.
 
 ## Slide 5: Live demo and speed
-**Sharvil → Kishor · 1:45**
+**Sharvil → Kishor · 1:35**
 
-SHARVIL (1:00): This is our working prototype; it runs offline. Run one, a good login story: it scores 81, and six tests are generated in Gherkin and Playwright, each linked to its requirement line. Run two, a vague fund-transfer story: it is blocked at 18 out of 100, and ten questions go back to the PO before any code is written. The table shows the speed gain: story review drops from 45 minutes to 6, test design from 3 hours to 17 minutes, and the API suite from days to about 2 hours, including human review.
-KISHOR (0:45): Run three, a poisoned story. The e-mail, phone, PAN and API key are hidden before the AI sees them, the "ignore previous instructions" line is quarantined, and a made-up test about photo upload is rejected because nothing in the requirement supports it. Last, I edit one ledger record, click Verify, and the hash chain catches the tampering.
-BACKUP: if the demo fails, talk over the screenshot.
+SHARVIL (0:55): This is our prototype; it runs offline in the browser. Step one, a good login story. The pipeline runs, the story scores 81, and six tests are generated in Gherkin and Playwright, each traced to its requirement line. Step two, a vague fund-transfer story. It is blocked at 18 out of 100, and ten clarifying questions go to the PO before any code is written.
+
+The table on the right shows the speed gain, including human review: story review from 45 minutes to 6, test design from 3 hours to 17 minutes, an API test suite from 2–3 days to about 2 hours, and the evidence pack from 1–2 days to real time. These are planning estimates that the PoC will measure. Kishor, the security run.
+
+KISHOR (0:40): Step three, a poisoned story. Before the AI sees anything, the e-mail, phone number, PAN and API key are hidden, and the line "ignore previous instructions" is quarantined. A made-up test about photo upload is rejected because nothing in the requirement supports it. Step four, the ledger: I edit one record, click Verify, and the hash chain detects the tampering. Here is how we make that safe.
 
 ## Slide 6: Trust Layer
-**Kishor · 1:00**
+**Kishor · 0:55**
 
-We control AI risk with five layers. One, data protection: PII and secrets are removed, and the model runs privately and never trains on your data. Two, the input guard quarantines prompt-injection attempts. Three, grounding: every output must cite a source line and must actually run, so hallucinations are rejected automatically. Four, AI never approves its own work, and after three failures a human takes over. Five, every prompt and decision is logged.
-Our targets are on the right: under 2% of hallucinations escaping the gate, over 80% of AI output accepted by reviewers, and 100% of outputs with a citation. This is aligned with the OWASP LLM Top 10, NIST AI RMF, ISO 42001 and the DPDP Act.
+We control AI risk with five layers, top to bottom.
+
+One, data protection: PII and secrets are removed, the model runs privately, and your data is never used for training.
+
+Two, input guard: prompt-injection attempts are quarantined.
+
+Three, grounding: every output must cite a source and must actually run, so a hallucination is rejected automatically.
+
+Four, human gate: AI never approves its own work, and after three strikes a human takes over.
+
+Five, audit: every prompt and decision is logged.
+
+On the right are our targets: two percent or less of hallucinations escaping the gate, eighty percent or more of AI output accepted by reviewers, and a source citation on every output. This is aligned with the OWASP LLM Top 10, NIST AI RMF, ISO 42001 and India's DPDP Act. Now, the evidence.
 
 ## Slide 7: Evidence and measures
-**Abhishek · 1:00**
+**Kishor → Abhishek · 1:00**
 
-Evidence flows down the left. Events from Jira, GitHub, Jenkins, SonarQube or Xray pass through adapters into one open format, so there is no tool lock-in. Each ledger record is chained with SHA-256, so any edit is detectable. Out come the dashboard, the release evidence pack and audit exports.
-On the right are the KPIs: defect removal efficiency, leakage, requirement defects caught before code, automation, coverage and hallucination escape. The baselines shown are illustrative. We compute the real ones from your last three to six months of data in the first two weeks, then track live, review weekly and report monthly.
+KISHOR (0:25): On the left, evidence flows from top to bottom. Sources: Jira, GitHub, Jenkins, SonarQube, Xray and our agents. Adapters convert everything into one open JSON format, so there is no tool lock-in. In the Evidence Ledger each record's hash includes the previous one, so any edit is detectable. Outputs are the dashboard, the release evidence pack and audit exports. Abhishek, the measures.
+
+ABHISHEK (0:35): On the right are the KPIs. Defect removal efficiency from 78% to 90% or more. Leakage to UAT and production from 22% to 12% or less. Requirement defects found before coding from 15% to 45%. Automation coverage to 70%, coverage on new code to 80%, and hallucination escape at 2% or less. The baselines are illustrative: we compute the real ones from your data in the first two weeks. Then, as the chevrons show: baseline, track live, weekly review, monthly report.
 
 ## Slide 8: Ownership, needs and roadmap
-**Abhishek · 1:00**
+**Abhishek → Tejas · 1:10**
 
-Ownership first. 10 to 15 percent of our fees are tied to these KPIs, one QE lead owns each pod, no story closes without evidence, escaped defects are fixed at our cost for 30 days, and Zensar co-funds half the PoC.
-From you we need tool access, two hours of PO time per squad per week, defect history, AI policy sign-off, and a sponsor with two pilot squads.
-The roadmap is a baseline in weeks one and two, live in two squads by week six, and a go/no-go at week eight. Then ten squads with a CoE by month six, and enterprise rollout by month twelve.
+ABHISHEK (0:35): First column, what Zensar commits: 10 to 15 percent of our fees tied to these KPIs, one QE lead owning each pod, no story closed without evidence, a 30-day fix for escaped defects, and Zensar co-funding half the PoC.
+
+Second column, what we need from you: access to Jira, repos, CI/CD and production logs; two hours of PO or SME time per squad per week; three to six months of defect data; sign-off on the AI policy and hosting; and one sponsor with two pilot squads. Tejas, the roadmap.
+
+TEJAS (0:35): Third column, the roadmap. Weeks one and two: baseline and setup. Weeks three to six: live in two squads. Weeks seven and eight: measure, then go/no-go. Months three to six: ten squads and a CoE. Months six to twelve: enterprise rollout. The bar at the bottom is how we sustain it: stateless agents on Kubernetes, small-model routing for cost, prompts versioned in Git, and a champions network. Abhishek, the numbers.
 
 ## Slide 9: Cost and business model
-**Abhishek → Deepak · 1:00**
+**Abhishek · 1:00**
 
-ABHISHEK (0:30): The PoC is about 49 thousand dollars, or 43 lakh rupees, and you pay half. At ten squads we run at about 2.3 crore rupees a year against about 8 crore of benefit. That is 3.5 times the cost, a net of 5.75 crore, with payback in about three and a half months.
-DEEPAK (0:30): How we sell it: a free story audit, a short assessment, the co-funded PoC, then a managed service at about 3.1 lakh rupees per squad per month, with fees tied to outcomes. You keep the net benefit; Zensar earns recurring revenue and reusable IP.
+Three numbers at the top: benefit is 3.5 times the cost, the net benefit is 5.75 crore rupees a year, and payback takes about three and a half months.
+
+The table gives both currencies. The PoC costs 49 thousand dollars, or 43 lakh rupees, and you pay half: 21.6 lakh. At ten squads the run cost is 2.3 crore a year, against a modelled benefit of 8 crore.
+
+On the right, how we sell it, in five steps: a free one-day audit of 50 of your stories, a two-week assessment, the co-funded PoC, then a managed service at 3.1 lakh rupees per squad per month, growing into an enterprise CoE. At ten squads you pay 3.7 crore and keep 4.35 crore of net benefit, Zensar earns about a 38 percent margin, and 10 to 15 percent of our fees are tied to KPIs. Deepak.
 
 ## Slide 10: Competition and the ask
-**Deepak Warude · 0:50**
+**Deepak Warude · 0:40**
 
-Copilot, Tricentis, mabl, Qodo and SonarQube are each strong in one slice. zenB-0 covers the full loop from requirement to production, and it orchestrates those tools rather than replacing them. Where we lag, product maturity and the number of connectors, we will close the gap during the PoC.
-Our ask: approve a co-funded eight-week PoC on two squads, starting with a free story audit. Thank you. We are happy to take questions.
+The table compares us with Copilot, Tricentis, mabl, Qodo and SonarQube. Each is strong in one slice. zenB-0 is the only one with a requirement check before coding, tamper-proof evidence across tools, and production incidents feeding new tests.
+
+Green, where we lead: the full loop, and we orchestrate those tools rather than replace them. Amber, where we lag: product maturity and prebuilt connectors, which we will close during the PoC.
+
+Our ask, in teal: approve a co-funded eight-week PoC on two squads, starting with a free story audit. Thank you. We are happy to take questions.

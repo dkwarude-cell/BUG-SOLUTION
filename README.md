@@ -9,7 +9,7 @@
 | File | What it is |
 |---|---|
 | [Zensar_zenB-0_Pitch.pptx](Zensar_zenB-0_Pitch.pptx) | 10-slide deck in a light corporate theme. Slide 2 maps every client ask to the slide that answers it. Costs are in USD and INR (₹88 = US$1). Speaker notes = script |
-| [docs/zenB-0_Presentation_Script.pdf](docs/zenB-0_Presentation_Script.pdf) · [SCRIPT.md](SCRIPT.md) | 10-minute script (about 9:50) with presenter and timing per slide |
+| [docs/zenB-0_Presentation_Script.pdf](docs/zenB-0_Presentation_Script.pdf) · [SCRIPT.md](SCRIPT.md) | 10-minute script (10:00, balanced across all five) with presenter and timing per slide |
 | [docs/zenB-0_Accuracy_and_CrossQuestions.pdf](docs/zenB-0_Accuracy_and_CrossQuestions.pdf) | Accuracy targets, prototype results, 23 cross-questions with answers |
 | [prototype/index.html](prototype/index.html) | Working prototype: open it in any browser; offline, no install |
 | [deck-src/](deck-src/) | Deck generator (`build.js`, `script.js`, screenshots) |
@@ -19,15 +19,17 @@
 | # | Slide | Presenter | Time |
 |---|---|---|---|
 | 1 | Title | Deepak | 0:15 |
-| 2 | Problem statement and answer map | Deepak | 0:45 |
-| 3 | Solution: 7 agents across the SDLC | Sharvil | 1:00 |
-| 4 | Architecture | Tejas | 1:15 |
-| 5 | Live demo and speed | Sharvil → Kishor | 1:45 |
-| 6 | Trust Layer (AI security, hallucination) | Kishor | 1:00 |
-| 7 | Evidence and measures | Abhishek | 1:00 |
-| 8 | Ownership, client needs, roadmap | Abhishek | 1:00 |
-| 9 | Cost (₹/$) and business model | Abhishek → Deepak | 1:00 |
-| 10 | Competition and the ask | Deepak | 0:50 |
+| 2 | Problem statement and answer map | Deepak | 0:55 |
+| 3 | Solution: 7 agents across the SDLC | Sharvil | 1:05 |
+| 4 | Architecture | Tejas | 1:25 |
+| 5 | Live demo and speed | Sharvil (0:55) → Kishor (0:40) | 1:35 |
+| 6 | Trust Layer (AI security, hallucination) | Kishor | 0:55 |
+| 7 | Evidence and measures | Kishor (0:25) → Abhishek (0:35) | 1:00 |
+| 8 | Ownership, client needs, roadmap | Abhishek (0:35) → Tejas (0:35) | 1:10 |
+| 9 | Cost (₹/$) and business model | Abhishek | 1:00 |
+| 10 | Competition and the ask | Deepak | 0:40 |
+
+Speaking time: Deepak 1:50 · Sharvil 2:00 · Tejas 2:00 · Kishor 2:00 · Abhishek 2:10 (total 10:00).
 
 **Q&A owners:** Tejas (architecture, LLM, scaling) · Kishor (AI security, hallucination) · Sharvil (testing, onboarding) · Abhishek (KPIs, cost) · Deepak (business, competition, risk).
 
