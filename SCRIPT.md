@@ -1,4 +1,4 @@
-# Q-Shift AI: presentation script
+# zenB-0: presentation script
 
 Total spoken time about 14:35 of the 15-minute slot. Speak at about 140 words per minute. The same text is in the PowerPoint speaker notes.
 
@@ -27,7 +27,7 @@ Total spoken time about 14:35 of the 15-minute slot. Speak at about 140 words pe
 ## Slide 1: Title
 **Deepak Warude · 0:20**
 
-Good afternoon. We are Team Q-Shift: I am Deepak Warude, with Tejas Ghoti, Sharvil Barhanpure, Kishor and Abhishek. You asked Zensar to propose how AI can raise quality by shifting left. In the next fourteen minutes we will cover the architecture, a working prototype, how we govern the AI, the measures, the cost and the commercial model.
+Good afternoon. We are Team zenB-0: I am Deepak Warude, with Tejas Ghoti, Sharvil Barhanpure, Kishor and Abhishek. You asked Zensar to propose how AI can raise quality by shifting left. In the next fourteen minutes we will cover the architecture, a working prototype, how we govern the AI, the measures, the cost and the commercial model.
 
 ## Slide 2: Problem statement
 **Deepak Warude · 0:30**
@@ -56,7 +56,7 @@ Left-shift only pays if the early checks are cheap enough to run on every story.
 ## Slide 5: Solution across the SDLC
 **Tejas Ghoti · 0:50**
 
-Q-Shift is a multi-agent system mapped to the SDLC, with seven agents.
+zenB-0 is a multi-agent system mapped to the SDLC, with seven agents.
 The Requirement Agent scores stories for ambiguity, testability and missing non-functional requirements.
 The Design Review Agent lints OpenAPI specs and design documents against the OWASP API Top 10 and our checklists.
 The Dev-Test Agent generates unit tests for the diff in each pull request.
@@ -148,7 +148,7 @@ At scale, ten squads cost about 261 thousand dollars, about 2.3 crore rupees, a 
 ## Slide 17: Business model
 **Deepak Warude · 0:45**
 
-Here is how this works as a business. We start with a free one-day story audit: we run 50 of your stories through Q-Shift and show you the defects. Next come a fixed-fee two-week assessment, the co-funded PoC, and then a managed quality service priced per squad per month, with part of the fee linked to outcomes.
+Here is how this works as a business. We start with a free one-day story audit: we run 50 of your stories through zenB-0 and show you the defects. Next come a fixed-fee two-week assessment, the co-funded PoC, and then a managed quality service priced per squad per month, with part of the fee linked to outcomes.
 For ten squads that is about 420 thousand dollars, about 3.7 crore rupees, a year. You keep a net benefit of about 490 thousand. Zensar earns recurring revenue at about a 38 percent gross margin, plus IP it can reuse across BFSI, retail and hi-tech accounts. The platform is the product; the managed service is how it is delivered.
 
 ## Slide 18: Competitive landscape

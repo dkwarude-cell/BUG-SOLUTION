@@ -1,7 +1,7 @@
 // Speaker script: one entry per slide. Used for PowerPoint speaker notes and for SCRIPT.md.
 module.exports = [
 { n:1, who:"Deepak Warude", t:"0:20", title:"Title",
-  text:`Good afternoon. We are Team Q-Shift: I am Deepak Warude, with Tejas Ghoti, Sharvil Barhanpure, Kishor and Abhishek. You asked Zensar to propose how AI can raise quality by shifting left. In the next fourteen minutes we will cover the architecture, a working prototype, how we govern the AI, the measures, the cost and the commercial model.` },
+  text:`Good afternoon. We are Team zenB-0: I am Deepak Warude, with Tejas Ghoti, Sharvil Barhanpure, Kishor and Abhishek. You asked Zensar to propose how AI can raise quality by shifting left. In the next fourteen minutes we will cover the architecture, a working prototype, how we govern the AI, the measures, the cost and the commercial model.` },
 { n:1.5, who:"Deepak Warude", t:"0:30", title:"Problem statement",
   text:`The brief we were given: use AI to bring better quality by doing left-shift, and propose how Zensar will own quality, start it earlier, strengthen engineering tests, make evidence visible, measure it, what we need from you, and how it scales after the PoC.
 On the right is every ask, with the slide that answers it. We also cover speed, AI security, cost in dollars and rupees, the business model and the competition.` },
@@ -18,7 +18,7 @@ Sustain and scale: a platform plus a Centre of Excellence, rolled out squad by s
   text:`Why left-shift? By the industry rule of thumb, a defect fixed at the requirement stage costs one unit. The same defect found in production costs thirty or more, because of rework, retest, redeployment and incident cost. Most defects are introduced in requirements and design but found in system test or UAT.
 Left-shift only pays if the early checks are cheap enough to run on every story. AI makes that possible: an assessment that took a business analyst about 45 minutes now runs in seconds, and a human approves the result. Tejas will now walk through the solution.` },
 { n:4, who:"Tejas Ghoti", t:"0:50", title:"Solution across the SDLC",
-  text:`Q-Shift is a multi-agent system mapped to the SDLC, with seven agents.
+  text:`zenB-0 is a multi-agent system mapped to the SDLC, with seven agents.
 The Requirement Agent scores stories for ambiguity, testability and missing non-functional requirements.
 The Design Review Agent lints OpenAPI specs and design documents against the OWASP API Top 10 and our checklists.
 The Dev-Test Agent generates unit tests for the diff in each pull request.
@@ -74,7 +74,7 @@ It scales technically because agent workers are stateless containers on Kubernet
   text:`The PoC costs about 49 thousand US dollars, roughly 43 lakh rupees, mostly people: an architect, two AI QE engineers and a part-time lead. LLM usage is only about 1,500 dollars, because tokens are cheap compared with engineering hours, and the tooling is open source or already licensed by you.
 At scale, ten squads cost about 261 thousand dollars, about 2.3 crore rupees, a year to run. The modelled benefit is about 914 thousand dollars, about 8 crore rupees: defect cost avoided by finding issues earlier, plus QA and developer productivity. That is about 3.5 times the cost, with a payback of roughly three and a half months. Every assumption is in the appendix, and each one is replaced with your baseline. Deepak will cover the business model.` },
 { n:16, who:"Deepak Warude", t:"0:45", title:"Business model",
-  text:`Here is how this works as a business. We start with a free one-day story audit: we run 50 of your stories through Q-Shift and show you the defects. Next come a fixed-fee two-week assessment, the co-funded PoC, and then a managed quality service priced per squad per month, with part of the fee linked to outcomes.
+  text:`Here is how this works as a business. We start with a free one-day story audit: we run 50 of your stories through zenB-0 and show you the defects. Next come a fixed-fee two-week assessment, the co-funded PoC, and then a managed quality service priced per squad per month, with part of the fee linked to outcomes.
 For ten squads that is about 420 thousand dollars, about 3.7 crore rupees, a year. You keep a net benefit of about 490 thousand. Zensar earns recurring revenue at about a 38 percent gross margin, plus IP it can reuse across BFSI, retail and hi-tech accounts. The platform is the product; the managed service is how it is delivered.` },
 { n:17, who:"Deepak Warude", t:"0:50", title:"Competitive landscape",
   text:`Copilot, Tricentis, mabl, Qodo and SonarQube are each strong in their own slice. Where we lead: one loop across the whole lifecycle, from requirement to production. We are tool-agnostic, so we orchestrate those tools rather than replace them. We have a Trust Layer and a tamper-evident ledger, and we are commercially accountable for outcomes.

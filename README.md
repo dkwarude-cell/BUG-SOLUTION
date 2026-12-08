@@ -1,22 +1,22 @@
-# Q-Shift AI: AI-led left-shift quality engineering (Zensar client pitch)
+# zenB-0: AI-led left-shift quality engineering (Zensar client pitch)
 
 **Problem:** use AI to bring better quality by shifting left. The client asks Zensar to propose how it will own delivery quality, start quality earlier, strengthen developer, API, integration and automation testing, make quality evidence visible with tool-agnostic tooling, baseline and report measures, state what Zensar needs from the client, and sustain and scale the approach after the PoC.
 
-**Team Q-Shift:** Deepak Warude · Tejas Ghoti · Sharvil Barhanpure · Kishor · Abhishek
+**Team zenB-0:** Deepak Warude · Tejas Ghoti · Sharvil Barhanpure · Kishor · Abhishek
 
 ## Deliverables
 
 | File | What it is |
 |---|---|
-| [Zensar_QShift_AI_Pitch.pptx](Zensar_QShift_AI_Pitch.pptx) | 19 slides + 2 appendix slides, light corporate theme. Slide 2 maps every client ask to its slide. Costs shown in USD and INR (₹88 = US$1). Speaker notes = script |
-| [SCRIPT.md](SCRIPT.md) · [docs/QShift_Presentation_Script.pdf](docs/QShift_Presentation_Script.pdf) | Full speaker script with presenter and timing per slide (about 14:35) |
-| [docs/QShift_Accuracy_and_CrossQuestions.pdf](docs/QShift_Accuracy_and_CrossQuestions.pdf) | Accuracy targets, prototype results, 23 cross-questions with answers |
+| [Zensar_zenB-0_Pitch.pptx](Zensar_zenB-0_Pitch.pptx) | 19 slides + 2 appendix slides, light corporate theme. Slide 2 maps every client ask to its slide. Costs shown in USD and INR (₹88 = US$1). Speaker notes = script |
+| [SCRIPT.md](SCRIPT.md) · [docs/zenB-0_Presentation_Script.pdf](docs/zenB-0_Presentation_Script.pdf) | Full speaker script with presenter and timing per slide (about 14:35) |
+| [docs/zenB-0_Accuracy_and_CrossQuestions.pdf](docs/zenB-0_Accuracy_and_CrossQuestions.pdf) | Accuracy targets, prototype results, 23 cross-questions with answers |
 | [prototype/index.html](prototype/index.html) | Working prototype: open it in any browser; offline, no install |
 | [deck-src/](deck-src/) | Generator for the deck (`build.js`, `script.js`, assets) |
 
 ## The solution in one paragraph
 
-Q-Shift is a governed multi-agent platform that embeds quality at every SDLC stage. Seven agents (Requirement, Design Review, Dev-Test, API & Integration, Automation, Release Gate and Learn-Right) are orchestrated by a LangGraph state machine reused from Tejas's [scale0](https://github.com/tejasghoti/scale0) AIOps engine. Every AI call passes a five-layer **Trust Layer**: PII/secret redaction, injection guard, grounding and citation check, policy and human gate, and audit. Every quality event is written to a SHA-256 hash-chained **Evidence Ledger** through tool-agnostic adapters. Production incidents feed back as regression tests, which closes the loop.
+zenB-0 is a governed multi-agent platform that embeds quality at every SDLC stage. Seven agents (Requirement, Design Review, Dev-Test, API & Integration, Automation, Release Gate and Learn-Right) are orchestrated by a LangGraph state machine reused from Tejas's [scale0](https://github.com/tejasghoti/scale0) AIOps engine. Every AI call passes a five-layer **Trust Layer**: PII/secret redaction, injection guard, grounding and citation check, policy and human gate, and audit. Every quality event is written to a SHA-256 hash-chained **Evidence Ledger** through tool-agnostic adapters. Production incidents feed back as regression tests, which closes the loop.
 
 ## How it works as a business
 
@@ -73,7 +73,7 @@ The prototype uses a deterministic rule engine in place of the LLM (it runs offl
 ```bash
 cd deck-src
 npm install pptxgenjs react react-dom react-icons sharp
-SKILL=<pptx skill dir> NODE_PATH=./node_modules node build.js ../Zensar_QShift_AI_Pitch.pptx ./assets
+SKILL=<pptx skill dir> NODE_PATH=./node_modules node build.js ../Zensar_zenB-0_Pitch.pptx ./assets
 ```
 
 All costs, baselines and competitor capabilities are indicative planning figures; verify them before any real client use.

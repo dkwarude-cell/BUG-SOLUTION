@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Q-Shift AI: Accuracy and cross-question preparation</title>
+<html lang="en"><head><meta charset="utf-8"><title>zenB-0: Accuracy and cross-question preparation</title>
 <style>
 @page{size:A4;margin:16mm 15mm}
 body{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#1B2A41;font-size:10.5pt;line-height:1.42}
@@ -21,10 +21,10 @@ tr:nth-child(even) td{background:#F3F5F8}
 small{color:#5B6678}
 </style></head><body>
 
-<h1>Q-Shift AI: Accuracy and cross-question preparation</h1>
-<div class="sub">Team Q-Shift (Deepak Warude, Tejas Ghoti, Sharvil Barhanpure, Kishor, Abhishek) · Internal preparation document · December 2026</div>
+<h1>zenB-0: Accuracy and cross-question preparation</h1>
+<div class="sub">Team zenB-0 (Deepak Warude, Tejas Ghoti, Sharvil Barhanpure, Kishor, Abhishek) · Internal preparation document · December 2026</div>
 
-<h2>1. How accurate can Q-Shift be?</h2>
+<h2>1. How accurate can zenB-0 be?</h2>
 <p>Short answer: the AI is <b>not</b> trusted to be accurate on its own. Accuracy comes from the system: grounding, verification gates and human approval. Each capability below has a measurable target, a way to measure it, and a fallback if the target is missed. The targets are design goals to be confirmed in the PoC on the client's own data; they are not guarantees.</p>
 
 <h3>1.1 Accuracy targets by capability</h3>
@@ -61,7 +61,7 @@ small{color:#5B6678}
 </ol>
 
 <h3>1.4 How we will build the accuracy baseline in the PoC</h3>
-<p>Weeks 1–2: pull 200 closed stories and their defect history. Two BAs label the requirement defects blind. Run Q-Shift on the same stories and compute a confusion matrix (precision, recall, F1) per defect type. Freeze the thresholds and record everything in the ledger. Weeks 3–8: track live acceptance and escape rates, and report them weekly.</p>
+<p>Weeks 1–2: pull 200 closed stories and their defect history. Two BAs label the requirement defects blind. Run zenB-0 on the same stories and compute a confusion matrix (precision, recall, F1) per defect type. Freeze the thresholds and record everything in the ledger. Weeks 3–8: track live acceptance and escape rates, and report them weekly.</p>
 
 <h2 class="pb">2. Likely cross-questions and answers</h2>
 <p><small>Owner in brackets. Keep each answer under 30 seconds: give the answer, give the proof, then stop.</small></p>
@@ -109,7 +109,7 @@ small{color:#5B6678}
 <p class="a">They are illustrative, and the slide says so. The real baseline is computed from your last 3–6 months of Jira and CI data in weeks 1–2 and signed off by both sides before any target is agreed.</p>
 <p class="q">Q17. What does "fees at risk" mean exactly? <span class="who">[Abhishek]</span></p>
 <p class="a">10–15% of the managed-service fee is tied to the agreed KPIs, mainly leakage and DRE. We lose it if we miss the targets and earn a gain-share if we beat them. Exclusions, such as scope changes or client-caused delays, are defined in the SOW.</p>
-<p class="q">Q18. How will you prove the improvement came from Q-Shift and not something else? <span class="who">[Abhishek]</span></p>
+<p class="q">Q18. How will you prove the improvement came from zenB-0 and not something else? <span class="who">[Abhishek]</span></p>
 <p class="a">Two pilot squads against comparable control squads over the same period, plus direct attribution: every defect caught at the Definition of Ready is logged with the agent that found it.</p>
 <p class="q">Q19. What if developers ignore the AI suggestions? <span class="who">[Sharvil]</span></p>
 <p class="a">The gates are in the pipeline, not optional. Adoption is tracked through the acceptance rate. Champions in each squad and a short feedback loop tune noisy rules quickly; noise is the main cause of people ignoring tools.</p>

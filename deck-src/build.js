@@ -1,4 +1,4 @@
-// Builds Zensar_QShift_AI_Pitch.pptx (light corporate theme, speaker notes = script.js)
+// Builds Zensar_zenB-0_Pitch.pptx (light corporate theme, speaker notes = script.js)
 const pptxgen = require("pptxgenjs");
 const React = require("react");
 const RDS = require("react-dom/server");
@@ -13,7 +13,7 @@ const OUT = process.argv[2];
 const SHOTS = process.argv[3];
 
 const THEME = {
-  name: "Q-Shift Corporate",
+  name: "zenB-0 Corporate",
   headFontFace: "Calibri", bodyFontFace: "Calibri",
   colors: { dk1: "1B2A41", lt1: "FFFFFF", dk2: "3A4A5F", lt2: "F3F5F8",
     accent1: "0E7C86", accent2: "B7791F", accent3: "2E7D4F", accent4: "B23A3A", accent5: "5B6678", accent6: "9CC9CD",
@@ -26,8 +26,8 @@ const HX = { navy:"1B2A41", teal:"0E7C86", amber:"B7791F", green:"2E7D4F", red:"
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "Q-Shift AI: AI-led left-shift quality engineering";
-pres.author = "Team Q-Shift";
+pres.title = "zenB-0: AI-led left-shift quality engineering";
+pres.author = "Team zenB-0";
 pres.company = "Zensar Technologies";
 const C = pres.SchemeColor;
 
@@ -49,7 +49,7 @@ pres.defineSlideMaster({
   objects: [
     { placeholder: { options: { name: "kicker", type: "body", x: 0.6, y: 0.32, w: 9, h: 0.3, fontSize: 11, bold: true, color: C.accent1, charSpacing: 1, margin: 0, valign: "top" }, text: "" } },
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.62, w: 12.1, h: 0.85, fontSize: 24, bold: true, color: C.text1, margin: 0, valign: "top", align: "left" }, text: "" } },
-    { text: { text: "Zensar Technologies  |  Q-Shift AI proposal  |  Confidential", options: FOOT } },
+    { text: { text: "Zensar Technologies  |  zenB-0 proposal  |  Confidential", options: FOOT } },
   ],
   slideNumber: { x: 12.2, y: 7.0, w: 0.5, h: 0.3, fontSize: 9, color: C.accent5, align: "right" },
 });
@@ -85,7 +85,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
     const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Opening" }); S++;
     s.addShape(pres.shapes.RECTANGLE, { x: 7.35, y: 0, w: 5.983, h: 7.5, fill: { color: HX.panel }, line: { color: HX.panel } });
     T(s, "CLIENT PROPOSAL  ·  AI-LED QUALITY ENGINEERING", { x: 0.7, y: 1.2, w: 6.4, h: 0.35, fontSize: 12, bold: true, color: C.accent1, charSpacing: 1 });
-    T(s, "Q-Shift AI", { x: 0.7, y: 1.7, w: 6.4, h: 1.0, fontSize: 54, bold: true, color: C.text1, fontFace: "Calibri" });
+    T(s, "zenB-0", { x: 0.7, y: 1.7, w: 6.4, h: 1.0, fontSize: 54, bold: true, color: C.text1, fontFace: "Calibri" });
     T(s, "Shifting quality left with governed AI: from the first requirement to verifiable production evidence", { x: 0.7, y: 2.85, w: 6.2, h: 1.1, fontSize: 20, color: C.text2 });
     T(s, [
       { text: "Presented by", options: { bold: true, color: C.accent5, fontSize: 11, breakLine: true } },
@@ -93,7 +93,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
       { text: " ", options: { fontSize: 8, breakLine: true } },
       { text: "Zensar Technologies  ·  December 2026", options: { fontSize: 12, color: C.accent5 } },
     ], { x: 0.7, y: 4.75, w: 6.4, h: 1.3 });
-    s.addImage({ path: SHOTS + "/deck-login-tests.png", x: 7.75, y: 2.0, w: 5.2, h: 3.19, shadow: shadow(), altText: "Q-Shift AI prototype: generated tests with requirement traceability" });
+    s.addImage({ path: SHOTS + "/deck-login-tests.png", x: 7.75, y: 2.0, w: 5.2, h: 3.19, shadow: shadow(), altText: "zenB-0 prototype: generated tests with requirement traceability" });
     T(s, "Working prototype: requirement → grounded tests → quality gate → evidence ledger", { x: 7.75, y: 5.35, w: 5.2, h: 0.5, fontSize: 11, color: C.accent5, italic: true });
     const n = SCRIPT[0]; s.addNotes(`[${n.who} · ${n.t}]\n\n${n.text}`);
   }
@@ -106,7 +106,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
     T(s, "“Use AI to bring better quality by doing left-shift.”", { x: 0.85, y: 2.3, w: 4.1, h: 0.9, fontSize: 18, bold: true, italic: true });
     T(s, [
       { text: "Our answer", options: { bold: true, breakLine: true } },
-      { text: "Q-Shift AI: governed AI agents, a Trust Layer and a tamper-evident Evidence Ledger.", options: { color: C.text2 } },
+      { text: "zenB-0: governed AI agents, a Trust Layer and a tamper-evident Evidence Ledger.", options: { color: C.text2 } },
     ], { x: 0.85, y: 3.5, w: 4.1, h: 2.0, fontSize: 15 });
     const asks = [
       ["How Zensar will take greater ownership of delivery quality", "14, 17"],
@@ -137,7 +137,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
       ["6", "What we need", "Access, SME time, data, sponsor"],
       ["7", "Sustain and scale", "2 → 10 → all squads in 12 months"],
     ];
-    const data = [[hdr("#", { align: "center", fontSize: 13 }), hdr("Client ask", { fontSize: 13 }), hdr("Q-Shift answer", { fontSize: 13 })]].concat(
+    const data = [[hdr("#", { align: "center", fontSize: 13 }), hdr("Client ask", { fontSize: 13 }), hdr("zenB-0 answer", { fontSize: 13 })]].concat(
       rows.map((r, i) => [cell(r[0], { bold: true, color: HX.teal, align: "center", fontSize: 16 }), cell(r[1], { fontSize: 16 }), cell(r[2], { bold: true, fontSize: 16 })]
         .map(c => (i % 2 ? (c.options.fill = { color: HX.panel }, c) : c))));
     s.addTable(data, { x: 0.6, y: 1.6, w: 12.1, colW: [0.7, 5.0, 6.4], rowH: 0.62, border: { type: "solid", pt: 0.5, color: HX.line } });
@@ -370,7 +370,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
   {
     const s = content("Governance and evidence", "Quality evidence", "Evidence is automatic, tool-agnostic and tamper-proof");
     const cols = [
-      ["Sources", ["Jira / ADO", "GitHub / GitLab", "Jenkins / Actions", "SonarQube", "Xray / TestRail", "Q-Shift agents"], "FFFFFF"],
+      ["Sources", ["Jira / ADO", "GitHub / GitLab", "Jenkins / Actions", "SonarQube", "Xray / TestRail", "zenB-0 agents"], "FFFFFF"],
       ["Adapters", ["Normalise to an open JSON evidence schema", "No tool lock-in: switch tools, keep history"], "FFFFFF"],
       ["Evidence Ledger", ["Append-only records", "hash = SHA-256(prev_hash + record)", "Any edit breaks the chain"], HX.tealT],
       ["Outputs", ["Live quality dashboard", "Release evidence pack (auto-generated)", "Audit and compliance export"], "FFFFFF"],
@@ -537,9 +537,9 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
 
   /* ============ 17. COMPETITIVE ============ */
   {
-    const s = content("Market and close", "Competitive landscape", "Others cover one slice; Q-Shift covers the full loop");
+    const s = content("Market and close", "Competitive landscape", "Others cover one slice; zenB-0 covers the full loop");
     const Y = ["Yes", HX.greenT, HX.green], P = ["Partial", HX.amberT, HX.amber], N = ["No", "FFFFFF", "9AA3B2"];
-    const cols = ["Capability", "Q-Shift (Zensar)", "GitHub Copilot", "Tricentis", "mabl / Testim", "Qodo / Diffblue", "SonarQube"];
+    const cols = ["Capability", "zenB-0 (Zensar)", "GitHub Copilot", "Tricentis", "mabl / Testim", "Qodo / Diffblue", "SonarQube"];
     const m = [
       ["Requirement quality check before coding", Y, P, P, N, N, N],
       ["Developer / unit test generation", Y, Y, N, N, Y, N],
@@ -567,7 +567,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
   /* ============ 18. CLOSE ============ */
   {
     const s = content("Market and close", "Next steps", "Our ask: approve a co-funded 8-week PoC on two squads");
-    const steps = [["Week 0", "Free story audit", "We run 50 backlog stories through Q-Shift and share the findings"], ["Week 1", "Access and AI policy sign-off", "Tool access, data-handling terms, model-hosting choice"], ["Week 2", "Kickoff and baseline", "KPI extraction from Jira/CI; agents configured for two squads"]];
+    const steps = [["Week 0", "Free story audit", "We run 50 backlog stories through zenB-0 and share the findings"], ["Week 1", "Access and AI policy sign-off", "Tool access, data-handling terms, model-hosting choice"], ["Week 2", "Kickoff and baseline", "KPI extraction from Jira/CI; agents configured for two squads"]];
     steps.forEach((st, i) => {
       const y = 1.75 + i * 1.45;
       box(s, { x: 0.6, y, w: 6.6, h: 1.25, fill: { color: i === 0 ? HX.tealT : HX.panel }, line: { color: i === 0 ? HX.tealT : HX.panel } });
@@ -575,7 +575,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
       T(s, st[1], { x: 2.1, y: y + 0.15, w: 4.9, h: 0.4, fontSize: 15, bold: true });
       T(s, st[2], { x: 2.1, y: y + 0.58, w: 4.9, h: 0.55, fontSize: 12, color: C.text2 });
     });
-    T(s, "Team Q-Shift", { x: 7.8, y: 1.75, w: 4.9, h: 0.4, fontSize: 16, bold: true });
+    T(s, "Team zenB-0", { x: 7.8, y: 1.75, w: 4.9, h: 0.4, fontSize: 16, bold: true });
     const team = [["Deepak Warude", "Engagement lead · business model"], ["Tejas Ghoti", "Solution architect · agent platform"], ["Sharvil Barhanpure", "Shift-left delivery · demo"], ["Kishor", "AI security · evidence"], ["Abhishek", "Measures · commercials"]];
     team.forEach((m, i) => {
       const y = 2.3 + i * 0.78;
@@ -595,7 +595,7 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
     T(s, "Reused as-is", { x: 8.4, y: 1.6, w: 4.3, h: 0.35, fontSize: 15, bold: true, color: C.accent1 });
     T(s, ["LangGraph state machine with conditional routers", "Threat / DoS circuit-breaker node", "Feasibility gate → human handoff (Jira + e-mail)", "MongoDB audit tracker and Next.js dashboard", "Aider worker: AI edits → validated PR (GitOps)"].map((t, j, a) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < a.length - 1 } })),
       { x: 8.4, y: 2.0, w: 4.3, h: 1.9, fontSize: 12, color: C.text2, paraSpaceAfter: 3 });
-    T(s, "Extended for Q-Shift", { x: 8.4, y: 4.05, w: 4.3, h: 0.35, fontSize: 15, bold: true, color: C.accent2 });
+    T(s, "Extended for zenB-0", { x: 8.4, y: 4.05, w: 4.3, h: 0.35, fontSize: 15, bold: true, color: C.accent2 });
     T(s, ["New shift-left agents (requirement, design, test)", "Retry loop restored to 3 strikes (currently 1)", "Ledger upgraded to a SHA-256 hash chain", "Client-tenant model gateway and RAG"].map((t, j, a) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < a.length - 1 } })),
       { x: 8.4, y: 4.45, w: 4.3, h: 1.5, fontSize: 12, color: C.text2, paraSpaceAfter: 3 });
     src(s, "Source: github.com/tejasghoti/scale0");
