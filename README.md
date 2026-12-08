@@ -8,7 +8,7 @@
 
 | File | What it is |
 |---|---|
-| [Zensar_zenB-0_Pitch.pptx](Zensar_zenB-0_Pitch.pptx) | 10-slide deck in a light corporate theme. Slide 2 maps every client ask to the slide that answers it. Costs are in USD and INR (₹88 = US$1). Speaker notes = script |
+| [Zensar_zenB-0_Pitch.pptx](Zensar_zenB-0_Pitch.pptx) | 10-slide deck in a light corporate theme. Slide 2 maps every client ask to the slide that answers it. Costs are in INR and USD (₹88 = US$1), year 1 ≈ ₹50 L. Speaker notes = script |
 | [docs/zenB-0_Presentation_Script.pdf](docs/zenB-0_Presentation_Script.pdf) · [SCRIPT.md](SCRIPT.md) | 10-minute script (10:00, balanced across all five) with presenter and timing per slide |
 | [docs/zenB-0_Accuracy_and_CrossQuestions.pdf](docs/zenB-0_Accuracy_and_CrossQuestions.pdf) | Accuracy targets, prototype results, 23 cross-questions with answers |
 | [docs/zenB-0_Project_Flow.pdf](docs/zenB-0_Project_Flow.pdf) | One-page project flow: work-item pipeline, engagement flow, client needs, key numbers |
@@ -47,7 +47,7 @@ zenB-0 is a governed multi-agent platform that adds quality at every SDLC stage.
 
 ## Business model
 
-Free story audit (1 day) → assessment ($15K / ₹13.2 L) → co-funded PoC ($49K / ₹43.3 L, 50/50) → managed service ($3.5K / ₹3.1 L per squad per month, 10–15% of fees tied to KPIs) → enterprise CoE. At 10 squads the client pays about $420K (₹3.7 Cr) a year and keeps about $494K (₹4.35 Cr) of net benefit; Zensar's gross margin is about 38%.
+Free story audit (1 day) → assessment (₹5 L / $5.7K) → co-funded PoC (₹15 L / $17K, 50/50) → managed service (₹40K / $455 per squad per month, 10–15% of fees tied to KPIs) → enterprise CoE. At 10 squads the client pays about ₹48 L a year and keeps about ₹1.21 Cr of net benefit; Zensar's gross margin is about 27%.
 
 ## Demo links
 
@@ -60,9 +60,10 @@ The prototype uses a deterministic rule engine in place of the LLM, and injects 
 
 ## Cost assumptions (indicative, ₹88 = US$1)
 
-- **PoC:** 1 architect ($8K/month), 2 AI QE engineers ($5.5K/month), 0.5 lead for 8 weeks = $42K, plus $1.5K of LLM usage (~30M tokens, 5× buffer), $1.2K of cloud and 10% contingency, for a total of $49.2K.
-- **Year 1 at 10 squads:** $198K team + $24K LLM + $24K cloud + $15K training = $261K.
-- **Benefit:** 160 defects caught earlier × $1.5K + 15 production incidents avoided × $10K + 30% of QA effort (25 × $45K) + 5% of developer effort (75 × $50K) = $914K.
+- **PoC (8 weeks, 2 squads):** India delivery team of 1 architect (₹2.5 L/month) + 2 AI QE engineers (₹1.25 L/month each) for 2 months = ₹10 L, plus ₹1.5 L LLM usage, ₹1.5 L cloud and ₹2 L contingency = **₹15 L** ($17K). Client pays half (₹7.5 L).
+- **Run cost, months 3–12 at 10 squads:** shared lead + engineer ₹2.5 L/month × 10 = ₹25 L, + ₹4 L LLM (small-model routing) + ₹4 L cloud + ₹2 L training = **₹35 L**.
+- **Year-1 total investment:** ₹15 L + ₹35 L = **₹50 L** ($57K).
+- **Benefit / year:** 160 defects caught earlier × ₹40K + 15 production incidents avoided × ₹2 L + 30% of QA effort (25 QA × ₹10 L) = ₹64 L + ₹30 L + ₹75 L = **₹1.69 Cr**. Net ₹1.19 Cr, 3.4×, payback ≈ 3.5 months.
 
 ## scale0 assessment (Tejas's repo)
 

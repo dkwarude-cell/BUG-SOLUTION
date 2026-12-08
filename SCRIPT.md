@@ -1,6 +1,6 @@
 # zenB-0: presentation script (10 minutes)
 
-10 slides, 10:00 total, about 1420 words at ~140 words per minute. Each slide is narrated in its on-screen order. The same text is in the PowerPoint speaker notes.
+10 slides, 10:00 total, about 1441 words at ~140 words per minute. Each slide is narrated in its on-screen order. The same text is in the PowerPoint speaker notes.
 
 ## Speaking time per person
 
@@ -120,11 +120,11 @@ TEJAS (0:35): Third column, the roadmap. Weeks one and two: baseline and setup. 
 ## Slide 9: Cost and business model
 **Abhishek · 1:00**
 
-Three numbers at the top: benefit is 3.5 times the cost, the net benefit is 5.75 crore rupees a year, and payback takes about three and a half months.
+Three numbers at the top: benefit is 3.4 times the cost, the net benefit is 1.19 crore rupees a year, and payback takes about three and a half months.
 
-The table gives both currencies. The PoC costs 49 thousand dollars, or 43 lakh rupees, and you pay half: 21.6 lakh. At ten squads the run cost is 2.3 crore a year, against a modelled benefit of 8 crore.
+The table is costed at India delivery rates. The PoC costs 15 lakh rupees for eight weeks and two squads, and you pay half: 7.5 lakh. Running ten squads for the rest of the year costs 35 lakh, so the full year-one investment is about 50 lakh rupees, against a modelled benefit of 1.69 crore.
 
-On the right, how we sell it, in five steps: a free one-day audit of 50 of your stories, a two-week assessment, the co-funded PoC, then a managed service at 3.1 lakh rupees per squad per month, growing into an enterprise CoE. At ten squads you pay 3.7 crore and keep 4.35 crore of net benefit, Zensar earns about a 38 percent margin, and 10 to 15 percent of our fees are tied to KPIs. Deepak.
+On the right, how we sell it, in five steps: a free one-day audit of 50 of your stories, a two-week assessment at 5 lakh, the co-funded PoC, then a managed service at 40 thousand rupees per squad per month, growing into an enterprise CoE. At ten squads you pay 48 lakh a year and keep 1.21 crore of net benefit, Zensar earns about a 27 percent margin, and 10 to 15 percent of our fees are tied to KPIs. Deepak.
 
 ## Slide 10: Competition and the ask
 **Deepak Warude · 0:45**

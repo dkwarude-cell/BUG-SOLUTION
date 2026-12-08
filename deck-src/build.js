@@ -316,20 +316,23 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
 
   /* 9. COST + BUSINESS MODEL */
   {
-    const s = content("Pitch", "Cost and business model", "PoC ≈ $49K (₹43 L); at scale, benefit ≈ 3.5× cost");
-    [["3.5×", "benefit ÷ cost"], [INR(653000), "net yearly benefit ($653K)"], ["~3.4 mo", "payback"]].forEach((k, i) => {
+    const s = content("Pitch", "Cost and business model", "Year 1 ≈ ₹50 L all-in (PoC ₹15 L); benefit ≈ 3.4× cost");
+    const L = v => "₹" + (v >= 100 ? (v / 100).toFixed(2) + " Cr" : v + " L");
+    const USD = v => "$" + (v * 1e5 / FX / 1000).toFixed(1) + "K";
+    [["3.4×", "benefit ÷ cost"], [L(119), "net yearly benefit"], ["~3.5 mo", "payback"]].forEach((k, i) => {
       const x = 0.6 + i * 2.05;
       box(s, { x, y: 1.6, w: 1.9, h: 1.25, fill: { color: HX.tealT }, line: { color: HX.tealT } });
       T(s, k[0], { x, y: 1.68, w: 1.9, h: 0.6, fontSize: 26, bold: true, color: C.accent1, align: "center" });
       T(s, k[1], { x, y: 2.3, w: 1.9, h: 0.45, fontSize: 11, color: C.text2, align: "center" });
     });
-    const cr = [["PoC (8 wks, 2 squads)", 49200], ["Client share (50%)", 24600], ["Run cost / yr (10 squads)", 261000], ["Modelled benefit / yr", 914000], ["Net benefit / yr", 653000]];
-    s.addTable([[hdr("Item", { fontSize: 12.5 }), hdr("USD", { align: "right", fontSize: 12.5 }), hdr("INR", { align: "right", fontSize: 12.5 })]]
-      .concat(cr.map((r, i) => { const f = { fill: { color: i === 4 ? HX.tealT : i % 2 ? HX.panel : "FFFFFF" } }; const usd = r[1] >= 1e5 ? "$" + Math.round(r[1] / 1000) + "K" : "$" + (r[1] / 1000).toFixed(1) + "K";
-        return [cell(r[0], Object.assign({ fontSize: 13, bold: i === 4 }, f)), cell(usd, Object.assign({ fontSize: 13, align: "right", bold: i === 4 }, f)), cell(INR(r[1]), Object.assign({ fontSize: 13, align: "right", bold: true, color: HX.teal }, f))]; })),
-      { x: 0.6, y: 3.1, w: 6.05, colW: [3.25, 1.3, 1.5], rowH: 0.5, border: { type: "solid", pt: 0.5, color: HX.line } });
+    const cr = [["PoC (8 wks, 2 squads)", 15], ["Client share (50%)", 7.5], ["Run cost, months 3–12", 35], ["Year-1 total investment", 50], ["Modelled benefit / yr", 169], ["Net benefit / yr", 119]];
+    const bold = i => i === 3 || i === 5;
+    s.addTable([[hdr("Item", { fontSize: 12.5 }), hdr("INR", { align: "right", fontSize: 12.5 }), hdr("USD", { align: "right", fontSize: 12.5 })]]
+      .concat(cr.map((r, i) => { const f = { fill: { color: bold(i) ? HX.tealT : i % 2 ? HX.panel : "FFFFFF" } };
+        return [cell(r[0], Object.assign({ fontSize: 13, bold: bold(i) }, f)), cell(L(r[1]), Object.assign({ fontSize: 13, align: "right", bold: true, color: HX.teal }, f)), cell(USD(r[1]), Object.assign({ fontSize: 13, align: "right", bold: bold(i) }, f))]; })),
+      { x: 0.6, y: 3.1, w: 6.05, colW: [3.25, 1.5, 1.3], rowH: 0.45, border: { type: "solid", pt: 0.5, color: HX.line } });
     T(s, "How we sell it", { x: 7.1, y: 1.6, w: 5.6, h: 0.4, fontSize: 16, bold: true });
-    const bm = [["Free story audit", "1 day · 50 stories"], ["Assessment", "2 wks · $15K (" + INR(15000) + ")"], ["Co-funded PoC", "8 wks · 50/50"], ["Managed service", "$3.5K (" + INR(3500) + ") / squad / month"], ["Enterprise CoE", "multi-year, IP reuse"]];
+    const bm = [["Free story audit", "1 day · 50 stories"], ["Assessment", "2 wks · ₹5 L ($5.7K)"], ["Co-funded PoC", "8 wks · 50/50"], ["Managed service", "₹40K ($455) / squad / month"], ["Enterprise CoE", "multi-year, IP reuse"]];
     bm.forEach((b, i) => {
       const y = 2.15 + i * 0.66;
       s.addShape(pres.shapes.OVAL, { x: 7.1, y, w: 0.42, h: 0.42, fill: { color: i === 3 ? HX.teal : HX.tealT }, line: { color: HX.teal, width: 0.75 } });
@@ -338,8 +341,8 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
       T(s, b[1], { x: 9.8, y: y + 0.04, w: 2.9, h: 0.34, fontSize: 12.5, color: C.text2 });
     });
     box(s, { x: 7.1, y: 5.55, w: 5.6, h: 0.9, fill: { color: HX.panel }, line: { color: HX.panel } });
-    T(s, "10 squads: client pays $420K (" + INR(420000) + ") and keeps $494K (" + INR(494000) + ") net · Zensar margin ≈ 38% · 10–15% of fees tied to KPIs", { x: 7.3, y: 5.55, w: 5.3, h: 0.9, fontSize: 12, valign: "middle" });
-    src(s, "Indicative figures; ₹88 = US$1. Benefit = defects caught earlier + QA and developer productivity. Validated against the client baseline in the PoC.", 6.65);
+    T(s, "10 squads: client pays ₹48 L/yr ($54.5K) and keeps ₹1.21 Cr net · Zensar margin ≈ 27% · 10–15% of fees tied to KPIs", { x: 7.3, y: 5.55, w: 5.3, h: 0.9, fontSize: 12, valign: "middle" });
+    src(s, "Indicative; India delivery rates, ₹88 = US$1. Benefit = defects caught earlier + incidents avoided + QA effort saved. Validated against the client baseline in the PoC.", 6.65);
   }
 
   /* 10. COMPETITIVE + ASK */

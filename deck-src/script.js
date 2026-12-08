@@ -51,9 +51,9 @@ Second column, what we need from you: access to Jira, repos, CI/CD and productio
 TEJAS (0:35): Third column, the roadmap. Weeks one and two: baseline and setup. Weeks three to six: live in two squads. Weeks seven and eight: measure, then go/no-go. Months three to six: ten squads and a CoE. Months six to twelve: enterprise rollout. The bar at the bottom is how we sustain it: stateless agents on Kubernetes, small-model routing for cost, prompts versioned in Git, and a champions network. Abhishek, the numbers.` },
 
 { n:9, who:"Abhishek", t:"1:00", title:"Cost and business model",
-  text:`Three numbers at the top: benefit is 3.5 times the cost, the net benefit is 5.75 crore rupees a year, and payback takes about three and a half months.
-The table gives both currencies. The PoC costs 49 thousand dollars, or 43 lakh rupees, and you pay half: 21.6 lakh. At ten squads the run cost is 2.3 crore a year, against a modelled benefit of 8 crore.
-On the right, how we sell it, in five steps: a free one-day audit of 50 of your stories, a two-week assessment, the co-funded PoC, then a managed service at 3.1 lakh rupees per squad per month, growing into an enterprise CoE. At ten squads you pay 3.7 crore and keep 4.35 crore of net benefit, Zensar earns about a 38 percent margin, and 10 to 15 percent of our fees are tied to KPIs. Deepak.` },
+  text:`Three numbers at the top: benefit is 3.4 times the cost, the net benefit is 1.19 crore rupees a year, and payback takes about three and a half months.
+The table is costed at India delivery rates. The PoC costs 15 lakh rupees for eight weeks and two squads, and you pay half: 7.5 lakh. Running ten squads for the rest of the year costs 35 lakh, so the full year-one investment is about 50 lakh rupees, against a modelled benefit of 1.69 crore.
+On the right, how we sell it, in five steps: a free one-day audit of 50 of your stories, a two-week assessment at 5 lakh, the co-funded PoC, then a managed service at 40 thousand rupees per squad per month, growing into an enterprise CoE. At ten squads you pay 48 lakh a year and keep 1.21 crore of net benefit, Zensar earns about a 27 percent margin, and 10 to 15 percent of our fees are tied to KPIs. Deepak.` },
 
 { n:10, who:"Deepak Warude", t:"0:45", title:"Competition and the ask",
   text:`The table compares us with Copilot, Tricentis, mabl, Qodo and SonarQube. zenB-0 is the only one with a requirement check before coding, tamper-proof evidence across tools, and production incidents feeding new tests.
