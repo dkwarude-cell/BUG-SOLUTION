@@ -8,72 +8,59 @@
 
 | File | What it is |
 |---|---|
-| [Zensar_zenB-0_Pitch.pptx](Zensar_zenB-0_Pitch.pptx) | 19 slides + 2 appendix slides, light corporate theme. Slide 2 maps every client ask to its slide. Costs shown in USD and INR (₹88 = US$1). Speaker notes = script |
-| [SCRIPT.md](SCRIPT.md) · [docs/zenB-0_Presentation_Script.pdf](docs/zenB-0_Presentation_Script.pdf) | Full speaker script with presenter and timing per slide (about 14:35) |
+| [Zensar_zenB-0_Pitch.pptx](Zensar_zenB-0_Pitch.pptx) | 10-slide deck in a light corporate theme. Slide 2 maps every client ask to the slide that answers it. Costs are in USD and INR (₹88 = US$1). Speaker notes = script |
+| [docs/zenB-0_Presentation_Script.pdf](docs/zenB-0_Presentation_Script.pdf) · [SCRIPT.md](SCRIPT.md) | 10-minute script (about 9:50) with presenter and timing per slide |
 | [docs/zenB-0_Accuracy_and_CrossQuestions.pdf](docs/zenB-0_Accuracy_and_CrossQuestions.pdf) | Accuracy targets, prototype results, 23 cross-questions with answers |
 | [prototype/index.html](prototype/index.html) | Working prototype: open it in any browser; offline, no install |
-| [deck-src/](deck-src/) | Generator for the deck (`build.js`, `script.js`, assets) |
+| [deck-src/](deck-src/) | Deck generator (`build.js`, `script.js`, screenshots) |
+
+## Deck and who presents
+
+| # | Slide | Presenter | Time |
+|---|---|---|---|
+| 1 | Title | Deepak | 0:15 |
+| 2 | Problem statement and answer map | Deepak | 0:45 |
+| 3 | Solution: 7 agents across the SDLC | Sharvil | 1:00 |
+| 4 | Architecture | Tejas | 1:15 |
+| 5 | Live demo and speed | Sharvil → Kishor | 1:45 |
+| 6 | Trust Layer (AI security, hallucination) | Kishor | 1:00 |
+| 7 | Evidence and measures | Abhishek | 1:00 |
+| 8 | Ownership, client needs, roadmap | Abhishek | 1:00 |
+| 9 | Cost (₹/$) and business model | Abhishek → Deepak | 1:00 |
+| 10 | Competition and the ask | Deepak | 0:50 |
+
+**Q&A owners:** Tejas (architecture, LLM, scaling) · Kishor (AI security, hallucination) · Sharvil (testing, onboarding) · Abhishek (KPIs, cost) · Deepak (business, competition, risk).
+
+### Prep plan
+
+1. Each person reads their slides and script (10 min).
+2. Tejas and Sharvil dry-run the demo on the presenting laptop (10 min).
+3. Full run-through with a stopwatch, targeting 10:00 (10 min).
+4. Q&A drill from the PDF: each owner answers 3 questions out loud (10 min).
 
 ## The solution in one paragraph
 
-zenB-0 is a governed multi-agent platform that embeds quality at every SDLC stage. Seven agents (Requirement, Design Review, Dev-Test, API & Integration, Automation, Release Gate and Learn-Right) are orchestrated by a LangGraph state machine reused from Tejas's [scale0](https://github.com/tejasghoti/scale0) AIOps engine. Every AI call passes a five-layer **Trust Layer**: PII/secret redaction, injection guard, grounding and citation check, policy and human gate, and audit. Every quality event is written to a SHA-256 hash-chained **Evidence Ledger** through tool-agnostic adapters. Production incidents feed back as regression tests, which closes the loop.
+zenB-0 is a governed multi-agent platform that adds quality at every SDLC stage. Seven agents (Requirement, Design Review, Dev-Test, API & Integration, Automation, Release Gate and Learn-Right) are orchestrated by a LangGraph state machine reused from Tejas's [scale0](https://github.com/tejasghoti/scale0) AIOps engine. A Trust Layer wraps every model call: redaction, injection guard, grounding check, run-to-verify, policy, audit. A human approves every output. Evidence goes into a SHA-256 hash-chained ledger through tool-agnostic adapters, and production incidents feed back as new regression tests.
 
-## How it works as a business
+## Business model
 
-Land → expand → share gains:
+Free story audit (1 day) → assessment ($15K / ₹13.2 L) → co-funded PoC ($49K / ₹43.3 L, 50/50) → managed service ($3.5K / ₹3.1 L per squad per month, 10–15% of fees tied to KPIs) → enterprise CoE. At 10 squads the client pays about $420K (₹3.7 Cr) a year and keeps about $494K (₹4.35 Cr) of net benefit; Zensar's gross margin is about 38%.
 
-1. **Free story audit** (1 day, 50 backlog stories) shows defects in the client's own backlog.
-2. **Assessment** (2 weeks, $15K / ₹13 L fixed): maturity review and KPI baseline.
-3. **Co-funded PoC** (8 weeks, $49K / ₹43 L, 50% Zensar): 2 squads, agreed exit criteria.
-4. **Managed Quality Service** ($3.5K / ₹3.1 L per squad per month), with 10–15% of fees linked to KPIs.
-5. **Enterprise CoE**: rollout and IP reuse across BFSI, retail and hi-tech accounts.
+## Demo links
 
-At 10 squads the client pays about $420K (₹3.7 Cr) a year, against a modelled benefit of about $914K (₹8.0 Cr), a net benefit of about $494K (₹4.35 Cr). Zensar earns about $159K (₹1.4 Cr) gross margin (≈38%) plus reusable IP.
+- `prototype/index.html?sample=login&tab=tests`: the good story (score 81, 6 traced tests)
+- `prototype/index.html?sample=transfer&tab=req`: the vague story (blocked at 18, 10 PO questions)
+- `prototype/index.html?sample=attack&tab=trust`: the poisoned story (PII hidden, injection and fake test blocked)
+- On the Evidence ledger tab, click Simulate tampering, then Verify chain.
 
-## Work distribution
+The prototype uses a deterministic rule engine in place of the LLM, and injects typical hallucinations to show the gate working. Say so if asked.
 
-| Member | Presents (slides) | Owns during prep | Q&A owner for |
-|---|---|---|---|
-| **Deepak Warude** | 1–4 opening and problem statement, 17 business model, 18 competitive, 19 close (≈4:10) | Final deck check, timing rehearsal, business model | Commercials, competition, risk |
-| **Tejas Ghoti** | 5 solution, 6 architecture, 7 speed (≈2:25) | Architecture slide, scale0 fixes, demo laptop setup | LangGraph, LLM choice, scaling |
-| **Sharvil Barhanpure** | 8 requirements & design, 9 dev/API/integration/automation, 10 demo runs 1–2 (≈2:20) | Drives the live demo | Testing practices, onboarding |
-| **Kishor** | 10 demo run 3 + ledger, 11 Trust Layer, 12 evidence (≈2:35) | Security story, accuracy PDF | AI security, hallucination, evidence |
-| **Abhishek** | 13 measures, 14 ownership & needs, 15 roadmap, 16 cost (≈3:00) | Cost numbers sanity check | KPIs, cost, ROI |
+## Cost assumptions (indicative, ₹88 = US$1)
 
-### 45-minute prep plan
-
-| Minutes | Everyone | Notes |
-|---|---|---|
-| 0–10 | Each person reads their slides and script in SCRIPT.md | Mark words you would say differently |
-| 10–20 | Tejas and Sharvil open the prototype on the presenting laptop and dry-run the demo | Use the deep links below |
-| 20–35 | Full run-through with a stopwatch | Target 14:35; cut words, not slides |
-| 35–45 | Q&A drill from the PDF: each owner answers 3 questions out loud | Answer, give the proof, stop |
-
-## Demo (slide 10)
-
-Open `prototype/index.html` in Chrome or Edge. Deep links auto-run a sample:
-
-- `prototype/index.html?sample=login&tab=tests` runs the good story: score 81 and 6 grounded tests.
-- `prototype/index.html?sample=transfer&tab=req` runs the vague story: blocked at 18 with 10 PO questions.
-- `prototype/index.html?sample=attack&tab=trust` runs the poisoned story: PII and the key are redacted, the injection is quarantined, and the hallucination is rejected.
-- On the **Evidence ledger** tab, click **Simulate tampering**, then **Verify chain** to show tamper detection.
-
-The prototype uses a deterministic rule engine in place of the LLM (it runs offline), and injects typical LLM hallucinations to show the gate working. Say so if asked; the PDF has the honest answer.
+- **PoC:** 1 architect ($8K/month), 2 AI QE engineers ($5.5K/month), 0.5 lead for 8 weeks = $42K, plus $1.5K of LLM usage (~30M tokens, 5× buffer), $1.2K of cloud and 10% contingency, for a total of $49.2K.
+- **Year 1 at 10 squads:** $198K team + $24K LLM + $24K cloud + $15K training = $261K.
+- **Benefit:** 160 defects caught earlier × $1.5K + 15 production incidents avoided × $10K + 30% of QA effort (25 × $45K) + 5% of developer effort (75 × $50K) = $914K.
 
 ## scale0 assessment (Tejas's repo)
 
-**Reused:** LangGraph state machine and routers, DoS and feasibility gates, Jira/e-mail human handoff, MongoDB audit tracker, Next.js dashboard, and the Aider PR worker (GitOps).
-
-**Fix before or at the pitch:**
-- The README describes a 3-strike retry, but `nodes.py` has `MAX_ATTEMPTS = 1` and `workflow.py` has no retry edge. Restore the 3-strike retry, or answer as in Q12 of the PDF.
-- Rename Cummins-specific names if any of that code is shown to the client.
-
-## Rebuilding the deck
-
-```bash
-cd deck-src
-npm install pptxgenjs react react-dom react-icons sharp
-SKILL=<pptx skill dir> NODE_PATH=./node_modules node build.js ../Zensar_zenB-0_Pitch.pptx ./assets
-```
-
-All costs, baselines and competitor capabilities are indicative planning figures; verify them before any real client use.
+Its README describes a 3-strike retry, but `nodes.py` has `MAX_ATTEMPTS = 1` and `workflow.py` has no retry edge. Restore the retry, or answer as in Q12 of the PDF.
