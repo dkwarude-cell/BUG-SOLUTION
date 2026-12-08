@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Q-Shift AI: Accuracy and cross-question preparation</title>
+<style>
+@page{size:A4;margin:16mm 15mm}
+body{font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#1B2A41;font-size:10.5pt;line-height:1.42}
+h1{font-size:22pt;margin:0 0 2px}
+.sub{color:#5B6678;margin-bottom:14px}
+h2{font-size:14pt;color:#0E7C86;margin:20px 0 6px;page-break-after:avoid}
+h3{font-size:11.5pt;margin:12px 0 4px;page-break-after:avoid}
+table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:9.8pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th{background:#1B2A41;color:#fff;text-align:left;padding:5px 6px;font-weight:600}
+td{border-bottom:1px solid #D5DBE3;padding:5px 6px;vertical-align:top}
+tr:nth-child(even) td{background:#F3F5F8}
+.note{background:#E4F1F2;padding:8px 10px;border-radius:4px;margin:8px 0}
+.warn{background:#FBF2E2;padding:8px 10px;border-radius:4px;margin:8px 0}
+.q{margin:9px 0 0;font-weight:700;page-break-after:avoid}
+.a{margin:2px 0 0 0}
+.who{color:#0E7C86;font-weight:600;font-size:9.5pt}
+.pb{page-break-before:always}
+small{color:#5B6678}
+</style></head><body>
+
+<h1>Q-Shift AI: Accuracy and cross-question preparation</h1>
+<div class="sub">Team Q-Shift (Deepak Warude, Tejas Ghoti, Sharvil Barhanpure, Kishor, Abhishek) · Internal preparation document · December 2026</div>
+
+<h2>1. How accurate can Q-Shift be?</h2>
+<p>Short answer: the AI is <b>not</b> trusted to be accurate on its own. Accuracy comes from the system: grounding, verification gates and human approval. Each capability below has a measurable target, a way to measure it, and a fallback if the target is missed. The targets are design goals to be confirmed in the PoC on the client's own data; they are not guarantees.</p>
+
+<h3>1.1 Accuracy targets by capability</h3>
+<table>
+<tr><th>Capability</th><th>Metric</th><th>PoC target</th><th>How it is measured</th><th>If below target</th></tr>
+<tr><td>Requirement ambiguity / gap detection</td><td>Precision and recall vs BA-labelled defects</td><td>Precision ≥ 85%, recall ≥ 80%</td><td>Golden set of 200 historical stories, labelled blind by two BAs</td><td>Tune lexicon and prompts; raise the threshold to cut noise</td></tr>
+<tr><td>Test-scenario generation</td><td>Human acceptance rate (accepted as is or with minor edits)</td><td>≥ 80%</td><td>Reviewer verdict captured on every artefact in the ledger</td><td>Add few-shot examples from the client's best tests</td></tr>
+<tr><td>Acceptance-criteria coverage</td><td>ACs with at least 1 linked test</td><td>≥ 95%</td><td>Traceability matrix (automatic)</td><td>Gate blocks the story until covered</td></tr>
+<tr><td>Hallucination control</td><td>Escape rate: ungrounded output found after the gate</td><td>≤ 2%</td><td>Weekly sample audit of accepted artefacts</td><td>Tighten the grounding threshold; second-model review</td></tr>
+<tr><td>Generated unit / API tests</td><td>Compile-and-run rate after the auto-repair loop</td><td>≥ 90%</td><td>CI results per PR</td><td>3-strike rule, then hand over to a developer</td></tr>
+<tr><td>Test strength</td><td>Mutation score on new code</td><td>≥ 60%</td><td>PIT / Stryker in CI</td><td>Agent adds assertions for surviving mutants</td></tr>
+<tr><td>PII / secret redaction</td><td>Recall on structured identifiers (e-mail, phone, PAN, keys)</td><td>≥ 99%</td><td>Seeded test corpus run nightly</td><td>Block the prompt (fail closed)</td></tr>
+<tr><td>PII redaction: names, addresses</td><td>Recall with an NER model</td><td>≥ 90%</td><td>Seeded corpus</td><td>Private-tenant model limits exposure</td></tr>
+<tr><td>Prompt-injection detection</td><td>Detection rate on a known attack set</td><td>≥ 95% on known patterns</td><td>OWASP LLM01 test suite</td><td>Defence in depth: output gate, agents have no write rights outside a PR</td></tr>
+</table>
+
+<h3>1.2 What the prototype measured today</h3>
+<table>
+<tr><th>Sample story</th><th>Quality score</th><th>Legitimate tests kept</th><th>Injected hallucinations blocked</th><th>Routed to PO</th><th>Gate</th></tr>
+<tr><td>A · Login with lockout (well written)</td><td>81</td><td>6 of 6</td><td>1 of 1</td><td>1 (SQL-injection test suggestion)</td><td>PASS</td></tr>
+<tr><td>B · Fund transfer (vague)</td><td>18</td><td>1 of 1</td><td>2 of 2 (incl. a fabricated citation)</td><td>0</td><td>BLOCKED</td></tr>
+<tr><td>C · Profile update (PII, secret, injection)</td><td>89</td><td>3 of 3</td><td>1 of 1</td><td>0</td><td>BLOCKED (injection + secret)</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>10 of 10 (0 false rejections)</b></td><td><b>4 of 4</b></td><td>1</td><td></td></tr>
+</table>
+<div class="warn"><b>Be honest if asked:</b> this is 3 stories, not a statistical result. The prototype uses a deterministic rule engine in place of the LLM, and it injects typical hallucinations to show the gate working. It does not redact personal names ("Rahul" passes through); production uses an NER model (for example Microsoft Presidio). Real accuracy numbers come from the PoC golden set.</div>
+
+<h3>1.3 Why accuracy holds up without trusting the model</h3>
+<ol>
+<li><b>Grounding:</b> the model answers from retrieved client artefacts (RAG). Every output must cite a requirement ID, and the citation is checked mechanically.</li>
+<li><b>Constrained output:</b> JSON-schema output means no free-form text reaches the toolchain.</li>
+<li><b>Execute to verify:</b> generated tests must compile and run; generated dependencies must be on an allow-list.</li>
+<li><b>Human in the loop:</b> AI drafts and humans approve. Acceptance and rejection are recorded, and that data drives prompt tuning.</li>
+<li><b>Drift monitoring:</b> the acceptance rate and escape rate are tracked weekly; a model or prompt change is regression-tested against the golden set before release (PromptOps).</li>
+</ol>
+
+<h3>1.4 How we will build the accuracy baseline in the PoC</h3>
+<p>Weeks 1–2: pull 200 closed stories and their defect history. Two BAs label the requirement defects blind. Run Q-Shift on the same stories and compute a confusion matrix (precision, recall, F1) per defect type. Freeze the thresholds and record everything in the ledger. Weeks 3–8: track live acceptance and escape rates, and report them weekly.</p>
+
+<h2 class="pb">2. Likely cross-questions and answers</h2>
+<p><small>Owner in brackets. Keep each answer under 30 seconds: give the answer, give the proof, then stop.</small></p>
+
+<h3>A. Accuracy and hallucination</h3>
+<p class="q">Q1. What if the AI generates wrong test cases? <span class="who">[Kishor]</span></p>
+<p class="a">Every test must cite a requirement line; the Trust Layer rejects anything it cannot trace, as shown in the demo. Accepted tests must also compile and run, and a human approves them before merge. The escape rate is a tracked KPI with a 2% target.</p>
+<p class="q">Q2. How do you measure hallucination, numerically? <span class="who">[Kishor]</span></p>
+<p class="a">Two numbers. The block rate at the gate (how much the gate catches), and the escape rate: ungrounded items found in a weekly random sample of accepted artefacts. Only the escape rate matters to the client; the target is 2% or less.</p>
+<p class="q">Q3. Your prototype uses rules, not an LLM. Is that a real AI solution? <span class="who">[Tejas]</span></p>
+<p class="a">The prototype proves the control flow and the governance: gates, grounding, ledger. In production, each agent node calls an LLM through the model gateway. The rule engine stays as a fallback when the LLM is unavailable, the same hybrid pattern scale0 uses for rate limits and outages.</p>
+<p class="q">Q4. Which LLM will you use? <span class="who">[Tejas]</span></p>
+<p class="a">Model-agnostic by design. The default is an enterprise model hosted in the client's own tenant (Azure OpenAI or AWS Bedrock), or a self-hosted open-weight model for sensitive code. A router sends simple tasks to small models to control cost; we benchmark candidates on the golden set in week 2.</p>
+
+<h3>B. Security and data</h3>
+<p class="q">Q5. Will our code or data be used to train the model? <span class="who">[Kishor]</span></p>
+<p class="a">No. Private endpoints with zero data retention, no training on client data, and data stays in your region. PII and secrets are redacted before any prompt, and everything is logged.</p>
+<p class="q">Q6. What about prompt injection through Jira tickets or logs? <span class="who">[Kishor]</span></p>
+<p class="a">All ticket and log content is treated as untrusted data. Known injection patterns are quarantined, as in demo run 3. Even if one gets through, agents cannot merge or deploy: they only open PRs that a human reviews, so the damage is contained.</p>
+<p class="q">Q7. Can AI introduce vulnerable code or fake packages? <span class="who">[Kishor]</span></p>
+<p class="a">Generated code passes SAST (Semgrep/SonarQube) and a dependency allow-list, which prevents "slopsquatting" with hallucinated package names. High-risk changes get a second-model review plus a human reviewer.</p>
+<p class="q">Q8. Which standards do you comply with? <span class="who">[Kishor]</span></p>
+<p class="a">The design aligns with the OWASP Top 10 for LLM Applications, NIST AI RMF and ISO/IEC 42001, and covers DPDP Act 2023 and GDPR data handling. Formal certification would be a scale-phase activity.</p>
+
+<h3>C. Architecture and scale</h3>
+<p class="q">Q9. Why LangGraph and not a simple script or another agent framework? <span class="who">[Tejas]</span></p>
+<p class="a">We need stateful cycles: retry with error feedback, conditional routing on gate results, and human handoff. LangGraph gives typed state and deterministic edges. It is proven in scale0.</p>
+<p class="q">Q10. How does it scale to 100 squads? <span class="who">[Tejas]</span></p>
+<p class="a">Agents are stateless workers on Kubernetes behind a queue, scaled horizontally. State lives in the ledger database, and configuration is per project, so there is no code change per squad.</p>
+<p class="q">Q11. What happens when the LLM API is down or rate-limited? <span class="who">[Tejas]</span></p>
+<p class="a">The rule engine takes over for the core checks, and LLM jobs queue and retry with backoff. Delivery is never blocked by the AI: the gate falls back to the manual Definition of Ready.</p>
+<p class="q">Q12. The scale0 docs say "3-strike retry", but the code has one attempt. Which is it? <span class="who">[Tejas]</span></p>
+<p class="a">Correct: we reduced it to one attempt for the hackathon demo. The retry plumbing (error feedback into the prompt) is already in the code; restoring 3 strikes means a config change plus a conditional edge, and it is in our PoC plan.</p>
+
+<h3>D. Tools and integration</h3>
+<p class="q">Q13. We already use Tricentis or Copilot. Why do we need this? <span class="who">[Deepak]</span></p>
+<p class="a">We don't replace them; we orchestrate them. Their results become evidence in the ledger. What they don't do is the requirement-stage gate, cross-tool evidence and the production-to-test loop.</p>
+<p class="q">Q14. What does "tool-agnostic evidence" mean in practice? <span class="who">[Kishor]</span></p>
+<p class="a">Each tool has an adapter that maps its events to one open JSON schema. If you replace TestRail with Xray, you write or replace one adapter; your evidence history and dashboards stay.</p>
+<p class="q">Q15. How long does it take to onboard a new squad? <span class="who">[Sharvil]</span></p>
+<p class="a">The target is under a week: connect Jira/ADO and the repository, load the project glossary into RAG, set thresholds, and run a calibration on 20 recent stories.</p>
+
+<h3>E. Measures and ownership</h3>
+<p class="q">Q16. Your baseline numbers look made up. <span class="who">[Abhishek]</span></p>
+<p class="a">They are illustrative, and the slide says so. The real baseline is computed from your last 3–6 months of Jira and CI data in weeks 1–2 and signed off by both sides before any target is agreed.</p>
+<p class="q">Q17. What does "fees at risk" mean exactly? <span class="who">[Abhishek]</span></p>
+<p class="a">10–15% of the managed-service fee is tied to the agreed KPIs, mainly leakage and DRE. We lose it if we miss the targets and earn a gain-share if we beat them. Exclusions, such as scope changes or client-caused delays, are defined in the SOW.</p>
+<p class="q">Q18. How will you prove the improvement came from Q-Shift and not something else? <span class="who">[Abhishek]</span></p>
+<p class="a">Two pilot squads against comparable control squads over the same period, plus direct attribution: every defect caught at the Definition of Ready is logged with the agent that found it.</p>
+<p class="q">Q19. What if developers ignore the AI suggestions? <span class="who">[Sharvil]</span></p>
+<p class="a">The gates are in the pipeline, not optional. Adoption is tracked through the acceptance rate. Champions in each squad and a short feedback loop tune noisy rules quickly; noise is the main cause of people ignoring tools.</p>
+
+<h3>F. Cost and business</h3>
+<p class="q">Q20. Is $49K realistic? LLM cost seems too low. <span class="who">[Abhishek]</span></p>
+<p class="a">Tokens are cheap compared with people: about 30M tokens in the PoC at a blended rate is roughly $150–300, and we budget $1.5K with a 5× buffer. 85% of the cost is engineers. All assumptions are in appendix A2.</p>
+<p class="q">Q21. Why should Zensar co-fund the PoC? <span class="who">[Deepak]</span></p>
+<p class="a">It shows commitment, lowers the client's risk and wins the multi-year managed service, about $420K a year for 10 squads at roughly 38% gross margin, with IP we can reuse across accounts.</p>
+<p class="q">Q22. What is the ROI if only half the benefits arrive? <span class="who">[Abhishek]</span></p>
+<p class="a">$457K of benefit against $261K of cost is still about 1.75×, with payback in about 7 months. The model stays positive down to roughly 30% of the modelled benefit.</p>
+<p class="q">Q23. What is the biggest risk? <span class="who">[Deepak]</span></p>
+<p class="a">Adoption and data access, not the technology. We mitigate them with a sponsor, sign-off on access in week 1, a free story audit to show value on day 1, and noise tuning in the first sprint.</p>
+
+<h3>G. Rapid-fire</h3>
+<table>
+<tr><th>Question</th><th>One-line answer</th></tr>
+<tr><td>What is DRE?</td><td>Defects found before release ÷ total defects (including those found after release).</td></tr>
+<tr><td>What is shift-left vs shift-right?</td><td>Left: test earlier in the SDLC. Right: learn from production. We do both in one loop.</td></tr>
+<tr><td>What is mutation testing?</td><td>Inject small code changes; if tests still pass, the tests are weak. The mutation score measures test strength.</td></tr>
+<tr><td>What is contract testing?</td><td>A consumer publishes its expectations (Pact); the provider verifies them in CI. Integration bugs are caught without a full environment.</td></tr>
+<tr><td>What is RAG?</td><td>Retrieve relevant client documents and give them to the model, so it answers from facts, not memory.</td></tr>
+<tr><td>Why a hash chain and not just a database?</td><td>A database can be edited silently; a hash chain makes any edit detectable (demo step 4).</td></tr>
+<tr><td>What is Definition of Ready / Done?</td><td>Entry and exit criteria for a story; our gates automate both.</td></tr>
+</table>
+
+<div class="note"><b>Golden rules for Q&amp;A:</b> answer, give the proof, stop. If you don't know: "Good question. We'll validate that in the PoC baseline and come back with data." Never claim a number the slides don't show.</div>
+</body></html>
