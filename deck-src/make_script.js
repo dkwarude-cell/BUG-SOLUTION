@@ -1,0 +1,23 @@
+// Generates SCRIPT.md and docs/script.html from deck-src/script.js. Run from the repo root: node deck-src/make_script.js
+const fs = require("fs"), path = require("path");
+const S = require("./script.js");
+const root = path.join(__dirname, "..");
+const toS = t => { const [m, s] = t.split(":").map(Number); return m * 60 + s; };
+const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const P = {}; S.forEach(x => (x.parts || [[x.who, x.t]]).forEach(([w, t]) => { P[w] = P[w] || { t: 0, sl: [] }; P[w].t += toS(t); P[w].sl.push(x.n); }));
+const tot = S.reduce((a, x) => a + toS(x.t), 0), words = S.reduce((a, x) => a + x.text.split(/\s+/).length, 0);
+let md = `# zenB-0: presentation script (10 minutes)\n\n10 slides, ${fmt(tot)} total, about ${words} words at ~140 words per minute. Each slide is narrated in its on-screen order. The same text is in the PowerPoint speaker notes.\n\n## Speaking time per person\n\n| Presenter | Slides | Speaking time |\n|---|---|---|\n`;
+Object.entries(P).forEach(([k, v]) => md += `| ${k} | ${v.sl.join(", ")} | ${fmt(v.t)} |\n`);
+md += "\n## Running order\n\n| # | Slide | Presenter | Time | Clock |\n|---|---|---|---|---|\n";
+let clk = 0; S.forEach(x => { clk += toS(x.t); md += `| ${x.n} | ${x.title} | ${x.who} | ${x.t} | ${fmt(clk)} |\n`; });
+S.forEach(x => md += `\n## Slide ${x.n}: ${x.title}\n**${x.who} · ${x.t}**\n\n${x.text.replace(/\n/g, "\n\n")}\n`);
+fs.writeFileSync(path.join(root, "SCRIPT.md"), md);
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const fmtP = p => esc(p).replace(/^([A-Z]+ \(\d:\d\d\)):/, '<b style="color:#0E7C86">$1:</b>');
+let h = '<!DOCTYPE html><html><head><meta charset=utf-8><title>zenB-0 presentation script</title><style>@page{size:A4;margin:15mm}body{font-family:Calibri,Segoe UI,Arial;color:#1B2A41;font-size:11.5pt;line-height:1.5}h1{font-size:20pt;margin:0}h2{font-size:13pt;color:#0E7C86;margin:14px 0 4px}.sub{color:#5B6678;margin:2px 0 12px}table{width:100%;border-collapse:collapse;font-size:10.5pt;margin-bottom:8px}th{background:#1B2A41;color:#fff;text-align:left;padding:4px 6px}td{border-bottom:1px solid #D5DBE3;padding:4px 6px}.s{page-break-inside:avoid;margin:12px 0 0;padding:10px 12px;border:1px solid #E1E6ED;border-radius:6px}.h{display:flex;justify-content:space-between;font-weight:700;color:#0E7C86}.w{color:#5B6678;font-weight:600}p{margin:6px 0 0}</style></head><body>';
+h += `<h1>zenB-0: presentation script</h1><div class=sub>Team zenB-0 · 10 slides · ${fmt(tot)} total · ~140 words per minute · narrated in on-screen order</div>`;
+h += "<h2>Speaking time per person</h2><table><tr><th>Presenter</th><th>Slides</th><th>Speaking time</th></tr>" + Object.entries(P).map(([k, v]) => `<tr><td>${k}</td><td>${v.sl.join(", ")}</td><td><b>${fmt(v.t)}</b></td></tr>`).join("") + "</table>";
+clk = 0; h += "<h2>Running order</h2><table><tr><th>#</th><th>Slide</th><th>Presenter</th><th>Time</th><th>Clock</th></tr>" + S.map(x => { clk += toS(x.t); return `<tr><td>${x.n}</td><td>${esc(x.title)}</td><td>${esc(x.who)}</td><td>${x.t}</td><td>${fmt(clk)}</td></tr>`; }).join("") + "</table>";
+S.forEach(x => h += `<div class=s><div class=h><span>Slide ${x.n} · ${esc(x.title)}</span><span class=w>${esc(x.who)} · ${x.t}</span></div>` + x.text.split("\n").map(p => "<p>" + fmtP(p) + "</p>").join("") + "</div>");
+fs.writeFileSync(path.join(root, "docs/script.html"), h + "</body></html>");
+console.log("script", fmt(tot), words, "words");

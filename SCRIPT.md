@@ -1,6 +1,6 @@
 # zenB-0: presentation script (10 minutes)
 
-10 slides, 10:00 total, about 1417 words at ~140 words per minute. Each slide is narrated in its on-screen order (left to right, top to bottom). The same text is in the PowerPoint speaker notes.
+10 slides, 10:00 total, about 1420 words at ~140 words per minute. Each slide is narrated in its on-screen order. The same text is in the PowerPoint speaker notes.
 
 ## Speaking time per person
 
@@ -17,15 +17,15 @@
 | # | Slide | Presenter | Time | Clock |
 |---|---|---|---|---|
 | 1 | Title | Deepak Warude | 0:15 | 0:15 |
-| 2 | Problem statement | Deepak Warude | 0:55 | 1:10 |
-| 3 | Solution: seven agents | Sharvil Barhanpure | 1:05 | 2:15 |
-| 4 | Architecture | Tejas Ghoti | 1:25 | 3:40 |
-| 5 | Live demo and speed | Sharvil → Kishor | 1:35 | 5:15 |
-| 6 | Trust Layer | Kishor | 0:55 | 6:10 |
-| 7 | Evidence and measures | Kishor → Abhishek | 1:00 | 7:10 |
-| 8 | Ownership, needs and roadmap | Abhishek → Tejas | 1:10 | 8:20 |
-| 9 | Cost and business model | Abhishek | 1:00 | 9:20 |
-| 10 | Competition and the ask | Deepak Warude | 0:40 | 10:00 |
+| 2 | Problem statement | Deepak Warude | 0:50 | 1:05 |
+| 3 | Solution: seven agents | Sharvil Barhanpure | 1:05 | 2:10 |
+| 4 | Architecture | Tejas Ghoti | 1:25 | 3:35 |
+| 5 | Live demo and speed | Sharvil → Kishor | 1:35 | 5:10 |
+| 6 | Trust Layer | Kishor | 0:55 | 6:05 |
+| 7 | Evidence and measures | Kishor → Abhishek | 1:00 | 7:05 |
+| 8 | Ownership, needs and roadmap | Abhishek → Tejas | 1:10 | 8:15 |
+| 9 | Cost and business model | Abhishek | 1:00 | 9:15 |
+| 10 | Competition and the ask | Deepak Warude | 0:45 | 10:00 |
 
 ## Slide 1: Title
 **Deepak Warude · 0:15**
@@ -33,11 +33,11 @@
 Good afternoon. We are Team zenB-0: Deepak, Tejas, Sharvil, Kishor and Abhishek. Our proposal is zenB-0: shift quality left with governed AI, from the first requirement to verifiable evidence. On the right is our working prototype, which we will demo shortly.
 
 ## Slide 2: Problem statement
-**Deepak Warude · 0:55**
+**Deepak Warude · 0:50**
 
 On the left is the brief you gave us: "Use AI to bring better quality by doing left-shift." Below it is why it matters: a defect found in production costs about thirty times more to fix than the same defect found at the requirement stage.
 
-The table lists your seven asks, our one-line answer to each, and the slide where we prove it. Ownership: KPIs in the SOW, with our fees at risk. Quality earlier: an AI gate on every story. Stronger engineering tests: AI-generated tests in every pull request. Visible evidence: a hash-chained ledger that works with any tool. Measures: seven KPIs on a live dashboard. Your inputs: access, SME time, data and a sponsor. Scale: two squads, then ten, then all squads within twelve months. The last row covers speed, AI security, cost and competition. Sharvil will show the solution.
+The table lists your seven asks, our one-line answer to each, and the slide where we prove it. Ownership: KPIs in the SOW, with our fees at risk. Quality earlier: an AI gate on every story. Stronger engineering tests: AI-generated tests in every pull request. Visible evidence: a hash-chained ledger that works with any tool. Measures: seven KPIs on a live dashboard. Your inputs: access, SME time, data and a sponsor. Scale: two squads, then ten, then all squads within twelve months. Sharvil will show the solution.
 
 ## Slide 3: Solution: seven agents
 **Sharvil Barhanpure · 1:05**
@@ -127,10 +127,12 @@ The table gives both currencies. The PoC costs 49 thousand dollars, or 43 lakh r
 On the right, how we sell it, in five steps: a free one-day audit of 50 of your stories, a two-week assessment, the co-funded PoC, then a managed service at 3.1 lakh rupees per squad per month, growing into an enterprise CoE. At ten squads you pay 3.7 crore and keep 4.35 crore of net benefit, Zensar earns about a 38 percent margin, and 10 to 15 percent of our fees are tied to KPIs. Deepak.
 
 ## Slide 10: Competition and the ask
-**Deepak Warude · 0:40**
+**Deepak Warude · 0:45**
 
-The table compares us with Copilot, Tricentis, mabl, Qodo and SonarQube. Each is strong in one slice. zenB-0 is the only one with a requirement check before coding, tamper-proof evidence across tools, and production incidents feeding new tests.
+The table compares us with Copilot, Tricentis, mabl, Qodo and SonarQube. zenB-0 is the only one with a requirement check before coding, tamper-proof evidence across tools, and production incidents feeding new tests.
 
-Green, where we lead: the full loop, and we orchestrate those tools rather than replace them. Amber, where we lag: product maturity and prebuilt connectors, which we will close during the PoC.
+Green, where we lead: the full loop, and we orchestrate those tools rather than replace them. Amber, where we lag: product maturity and connectors, which we will close during the PoC.
 
-Our ask, in teal: approve a co-funded eight-week PoC on two squads, starting with a free story audit. Thank you. We are happy to take questions.
+Our ask: approve a co-funded eight-week PoC on two squads, starting with a free story audit.
+
+We close with W. Edwards Deming: "Cease dependence on inspection to achieve quality; build quality into the product in the first place." That is exactly what zenB-0 does. Thank you.

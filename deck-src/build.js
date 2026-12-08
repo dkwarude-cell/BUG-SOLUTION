@@ -351,18 +351,24 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
       ["Hallucination gate + audit", Y, P, P, P, P, P], ["Tamper-proof, tool-agnostic evidence", Y, N, P, N, N, P], ["Production → new tests", Y, N, N, N, N, N], ["Proven at enterprise scale", P, Y, Y, Y, P, Y]];
     s.addTable([cols.map((c, i) => hdr(c, { align: i ? "center" : "left", fontSize: 12, fill: { color: i === 1 ? HX.teal : HX.navy } }))]
       .concat(m.map(r => [cell(r[0], { fontSize: 12.5 })].concat(r.slice(1).map((v, j) => cell(v[0], { align: "center", fontSize: 12, bold: j === 0, color: v[2], fill: { color: v[1] } }))))),
-      { x: 0.6, y: 1.55, w: 12.1, colW: [4.1, 1.4, 1.3, 1.3, 1.3, 1.3, 1.4], rowH: 0.38, border: { type: "solid", pt: 0.5, color: HX.line } });
+      { x: 0.6, y: 1.5, w: 12.1, colW: [4.1, 1.4, 1.3, 1.3, 1.3, 1.3, 1.4], rowH: 0.33, border: { type: "solid", pt: 0.5, color: HX.line } });
     const boxes = [[0.6, "We lead", ["Full requirement → production loop", "Orchestrates tools, no lock-in"], HX.greenT, C.accent3],
       [4.7, "We lag (and fix in PoC)", ["Product maturity", "Fewer prebuilt connectors"], HX.amberT, C.accent2]];
     boxes.forEach(([x, h, items, f, c]) => {
-      box(s, { x, y: 4.85, w: 3.9, h: 1.65, fill: { color: f }, line: { color: f } });
-      T(s, h, { x: x + 0.2, y: 4.95, w: 3.5, h: 0.35, fontSize: 15, bold: true, color: c });
-      T(s, bullets(items), { x: x + 0.2, y: 5.35, w: 3.5, h: 1.05, fontSize: 13, color: C.text2, paraSpaceAfter: 4 });
+      box(s, { x, y: 4.3, w: 3.9, h: 1.35, fill: { color: f }, line: { color: f } });
+      T(s, h, { x: x + 0.2, y: 4.38, w: 3.5, h: 0.35, fontSize: 15, bold: true, color: c });
+      T(s, bullets(items), { x: x + 0.2, y: 4.78, w: 3.5, h: 0.8, fontSize: 13, color: C.text2, paraSpaceAfter: 4 });
     });
-    box(s, { x: 8.8, y: 4.85, w: 3.9, h: 1.65, fill: { color: HX.teal }, line: { color: HX.teal } });
-    T(s, "Our ask", { x: 9.0, y: 4.95, w: 3.5, h: 0.35, fontSize: 15, bold: true, color: C.background1 });
-    T(s, "Approve a co-funded 8-week PoC on two squads, starting with a free story audit.", { x: 9.0, y: 5.35, w: 3.5, h: 1.05, fontSize: 14, color: C.background1 });
-    T(s, "Based on public product information, Dec 2026.", { x: 0.6, y: 6.62, w: 8, h: 0.25, fontSize: 9, italic: true, color: C.accent5 });
+    box(s, { x: 8.8, y: 4.3, w: 3.9, h: 1.35, fill: { color: HX.teal }, line: { color: HX.teal } });
+    T(s, "Our ask", { x: 9.0, y: 4.38, w: 3.5, h: 0.35, fontSize: 15, bold: true, color: C.background1 });
+    T(s, "Approve a co-funded 8-week PoC on two squads, starting with a free story audit.", { x: 9.0, y: 4.75, w: 3.5, h: 0.85, fontSize: 14, color: C.background1 });
+    // closing quote
+    T(s, "“", { x: 0.6, y: 5.72, w: 0.6, h: 0.8, fontSize: 54, bold: true, color: C.accent1 });
+    T(s, [
+      { text: "Cease dependence on inspection to achieve quality… by building quality into the product in the first place.", options: { italic: true, fontSize: 17, color: C.text1, breakLine: true } },
+      { text: "W. Edwards Deming, 14 Points for Management", options: { fontSize: 11, color: C.accent5 } },
+    ], { x: 1.2, y: 5.85, w: 11.5, h: 0.75 });
+    T(s, "Competitor capabilities based on public product information, Dec 2026.", { x: 0.6, y: 6.72, w: 8, h: 0.22, fontSize: 8.5, italic: true, color: C.accent5 });
   }
 
   await pres.writeFile({ fileName: OUT });

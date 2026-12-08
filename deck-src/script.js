@@ -4,9 +4,9 @@ module.exports = [
 { n:1, who:"Deepak Warude", t:"0:15", title:"Title",
   text:`Good afternoon. We are Team zenB-0: Deepak, Tejas, Sharvil, Kishor and Abhishek. Our proposal is zenB-0: shift quality left with governed AI, from the first requirement to verifiable evidence. On the right is our working prototype, which we will demo shortly.` },
 
-{ n:2, who:"Deepak Warude", t:"0:55", title:"Problem statement",
+{ n:2, who:"Deepak Warude", t:"0:50", title:"Problem statement",
   text:`On the left is the brief you gave us: "Use AI to bring better quality by doing left-shift." Below it is why it matters: a defect found in production costs about thirty times more to fix than the same defect found at the requirement stage.
-The table lists your seven asks, our one-line answer to each, and the slide where we prove it. Ownership: KPIs in the SOW, with our fees at risk. Quality earlier: an AI gate on every story. Stronger engineering tests: AI-generated tests in every pull request. Visible evidence: a hash-chained ledger that works with any tool. Measures: seven KPIs on a live dashboard. Your inputs: access, SME time, data and a sponsor. Scale: two squads, then ten, then all squads within twelve months. The last row covers speed, AI security, cost and competition. Sharvil will show the solution.` },
+The table lists your seven asks, our one-line answer to each, and the slide where we prove it. Ownership: KPIs in the SOW, with our fees at risk. Quality earlier: an AI gate on every story. Stronger engineering tests: AI-generated tests in every pull request. Visible evidence: a hash-chained ledger that works with any tool. Measures: seven KPIs on a live dashboard. Your inputs: access, SME time, data and a sponsor. Scale: two squads, then ten, then all squads within twelve months. Sharvil will show the solution.` },
 
 { n:3, who:"Sharvil Barhanpure", t:"1:05", title:"Solution: seven agents",
   text:`zenB-0 places one AI agent at each stage of the SDLC. Reading left to right:
@@ -55,8 +55,9 @@ TEJAS (0:35): Third column, the roadmap. Weeks one and two: baseline and setup. 
 The table gives both currencies. The PoC costs 49 thousand dollars, or 43 lakh rupees, and you pay half: 21.6 lakh. At ten squads the run cost is 2.3 crore a year, against a modelled benefit of 8 crore.
 On the right, how we sell it, in five steps: a free one-day audit of 50 of your stories, a two-week assessment, the co-funded PoC, then a managed service at 3.1 lakh rupees per squad per month, growing into an enterprise CoE. At ten squads you pay 3.7 crore and keep 4.35 crore of net benefit, Zensar earns about a 38 percent margin, and 10 to 15 percent of our fees are tied to KPIs. Deepak.` },
 
-{ n:10, who:"Deepak Warude", t:"0:40", title:"Competition and the ask",
-  text:`The table compares us with Copilot, Tricentis, mabl, Qodo and SonarQube. Each is strong in one slice. zenB-0 is the only one with a requirement check before coding, tamper-proof evidence across tools, and production incidents feeding new tests.
-Green, where we lead: the full loop, and we orchestrate those tools rather than replace them. Amber, where we lag: product maturity and prebuilt connectors, which we will close during the PoC.
-Our ask, in teal: approve a co-funded eight-week PoC on two squads, starting with a free story audit. Thank you. We are happy to take questions.` },
+{ n:10, who:"Deepak Warude", t:"0:45", title:"Competition and the ask",
+  text:`The table compares us with Copilot, Tricentis, mabl, Qodo and SonarQube. zenB-0 is the only one with a requirement check before coding, tamper-proof evidence across tools, and production incidents feeding new tests.
+Green, where we lead: the full loop, and we orchestrate those tools rather than replace them. Amber, where we lag: product maturity and connectors, which we will close during the PoC.
+Our ask: approve a co-funded eight-week PoC on two squads, starting with a free story audit.
+We close with W. Edwards Deming: "Cease dependence on inspection to achieve quality; build quality into the product in the first place." That is exactly what zenB-0 does. Thank you.` },
 ];

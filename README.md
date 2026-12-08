@@ -19,7 +19,7 @@
 | # | Slide | Presenter | Time |
 |---|---|---|---|
 | 1 | Title | Deepak | 0:15 |
-| 2 | Problem statement and answer map | Deepak | 0:55 |
+| 2 | Problem statement and answer map | Deepak | 0:50 |
 | 3 | Solution: 7 agents across the SDLC | Sharvil | 1:05 |
 | 4 | Architecture | Tejas | 1:25 |
 | 5 | Live demo and speed | Sharvil (0:55) → Kishor (0:40) | 1:35 |
@@ -27,7 +27,7 @@
 | 7 | Evidence and measures | Kishor (0:25) → Abhishek (0:35) | 1:00 |
 | 8 | Ownership, client needs, roadmap | Abhishek (0:35) → Tejas (0:35) | 1:10 |
 | 9 | Cost (₹/$) and business model | Abhishek | 1:00 |
-| 10 | Competition and the ask | Deepak | 0:40 |
+| 10 | Competition, the ask, closing quote | Deepak | 0:45 |
 
 Speaking time: Deepak 1:50 · Sharvil 2:00 · Tejas 2:00 · Kishor 2:00 · Abhishek 2:10 (total 10:00).
 
