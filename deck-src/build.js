@@ -75,547 +75,294 @@ const hdr = (t, o = {}) => cell(t, Object.assign({ bold: true, color: "FFFFFF", 
   const I = {};
   const ic = { req: fa.FaClipboardCheck, design: fa.FaDraftingCompass, dev: fa.FaCode, api: fa.FaPlug, auto: fa.FaRobot,
     gate: fa.FaFlagCheckered, learn: fa.FaSyncAlt, shield: fa.FaShieldAlt, link: fa.FaLink, chart: fa.FaChartLine,
-    hand: fa.FaHandshake, users: fa.FaUsers, lock: fa.FaUserLock, search: fa.FaSearch, layers: fa.FaLayerGroup };
+    hand: fa.FaHandshake, users: fa.FaUsers, user: fa.FaUserCheck, db: fa.FaDatabase, cloud: fa.FaCloud, road: fa.FaRoute };
   for (const [k, v] of Object.entries(ic)) I[k] = await icon(v, HX.teal);
-  I.shieldW = await icon(fa.FaShieldAlt, "FFFFFF");
+  I.userW = await icon(fa.FaUserCheck, "FFFFFF");
+  const arrow = (x, y, w, h, o = {}) => s_.addShape(pres.shapes.LINE, Object.assign({ x, y, w, h, line: { color: HX.slate, width: 1.25, endArrowType: "triangle" } }, o));
+  let s_;
+  const bullets = (items, o) => items.map((t, j) => ({ text: t, options: Object.assign({ bullet: { indent: 14 }, breakLine: j < items.length - 1 }, o || {}) }));
 
-  /* ============ 1. TITLE ============ */
-  pres.addSection({ title: "Opening" });
+  /* 1. TITLE */
+  pres.addSection({ title: "Pitch" });
   {
-    const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Opening" }); S++;
+    const s = pres.addSlide({ masterName: "TITLE", sectionTitle: "Pitch" }); S++;
     s.addShape(pres.shapes.RECTANGLE, { x: 7.35, y: 0, w: 5.983, h: 7.5, fill: { color: HX.panel }, line: { color: HX.panel } });
     T(s, "CLIENT PROPOSAL  ·  AI-LED QUALITY ENGINEERING", { x: 0.7, y: 1.2, w: 6.4, h: 0.35, fontSize: 12, bold: true, color: C.accent1, charSpacing: 1 });
-    T(s, "zenB-0", { x: 0.7, y: 1.7, w: 6.4, h: 1.0, fontSize: 54, bold: true, color: C.text1, fontFace: "Calibri" });
-    T(s, "Shifting quality left with governed AI: from the first requirement to verifiable production evidence", { x: 0.7, y: 2.85, w: 6.2, h: 1.1, fontSize: 20, color: C.text2 });
+    T(s, "zenB-0", { x: 0.7, y: 1.7, w: 6.4, h: 1.0, fontSize: 60, bold: true, color: C.text1 });
+    T(s, "Shift quality left with governed AI: from the first requirement to verifiable evidence", { x: 0.7, y: 2.9, w: 6.2, h: 1.1, fontSize: 20, color: C.text2 });
     T(s, [
       { text: "Presented by", options: { bold: true, color: C.accent5, fontSize: 11, breakLine: true } },
       { text: "Deepak Warude  ·  Tejas Ghoti  ·  Sharvil Barhanpure  ·  Kishor  ·  Abhishek", options: { fontSize: 14, color: C.text1, breakLine: true } },
       { text: " ", options: { fontSize: 8, breakLine: true } },
       { text: "Zensar Technologies  ·  December 2026", options: { fontSize: 12, color: C.accent5 } },
     ], { x: 0.7, y: 4.75, w: 6.4, h: 1.3 });
-    s.addImage({ path: SHOTS + "/deck-login-tests.png", x: 7.75, y: 2.0, w: 5.2, h: 3.19, shadow: shadow(), altText: "zenB-0 prototype: generated tests with requirement traceability" });
-    T(s, "Working prototype: requirement → grounded tests → quality gate → evidence ledger", { x: 7.75, y: 5.35, w: 5.2, h: 0.5, fontSize: 11, color: C.accent5, italic: true });
+    s.addImage({ path: SHOTS + "/deck-login-tests.png", x: 7.75, y: 2.0, w: 5.2, h: 3.19, shadow: shadow(), altText: "zenB-0 prototype" });
+    T(s, "Working prototype: requirement → grounded tests → quality gate → evidence", { x: 7.75, y: 5.35, w: 5.2, h: 0.5, fontSize: 11, color: C.accent5, italic: true });
     const n = SCRIPT[0]; s.addNotes(`[${n.who} · ${n.t}]\n\n${n.text}`);
   }
 
-  /* ============ 1b. PROBLEM STATEMENT ============ */
+  /* 2. PROBLEM + ANSWER MAP */
   {
-    const s = content("Opening", "Problem statement", "Problem statement and where we answer each ask");
-    box(s, { x: 0.6, y: 1.65, w: 4.6, h: 4.95, fill: { color: HX.panel }, line: { color: HX.panel } });
-    T(s, "What the client asked Zensar to propose", { x: 0.85, y: 1.85, w: 4.1, h: 0.35, fontSize: 14, bold: true, color: C.accent1 });
-    T(s, "“Use AI to bring better quality by doing left-shift.”", { x: 0.85, y: 2.3, w: 4.1, h: 0.9, fontSize: 18, bold: true, italic: true });
-    T(s, [
-      { text: "Our answer", options: { bold: true, breakLine: true } },
-      { text: "zenB-0: governed AI agents, a Trust Layer and a tamper-evident Evidence Ledger.", options: { color: C.text2 } },
-    ], { x: 0.85, y: 3.5, w: 4.1, h: 2.0, fontSize: 15 });
-    const asks = [
-      ["How Zensar will take greater ownership of delivery quality", "14, 17"],
-      ["How quality starts earlier: requirements, design and development", "5, 8"],
-      ["How developer, API, integration testing and automation will be strengthened", "9"],
-      ["How quality evidence is recorded and made visible using agnostic tooling", "12"],
-      ["How objectives and measures are baselined, tracked and reported", "13"],
-      ["What Zensar needs from the client", "14"],
-      ["How the approach is sustained and scaled after the PoC", "15"],
-    ];
-    const extra = [["Working prototype (live demo)", "10"], ["Time to generate and speed", "7"], ["AI security and hallucination control", "11"], ["Cost analysis (USD and INR)", "16"], ["Business model", "17"], ["Competitive analysis: where we lead and lag", "18"]];
-    const row = (t, sl, i, b) => [cell(t, { fontSize: 11.5, bold: b, fill: { color: i % 2 ? HX.panel : "FFFFFF" } }), cell("Slide " + sl, { fontSize: 11.5, bold: true, color: HX.teal, align: "center", fill: { color: i % 2 ? HX.panel : "FFFFFF" } })];
-    s.addTable([[hdr("Client ask (from the brief)"), hdr("Answered on", { align: "center" })]].concat(asks.map((a, i) => row(a[0], a[1], i))),
-      { x: 5.5, y: 1.65, w: 7.2, colW: [5.8, 1.4], rowH: 0.36, border: { type: "solid", pt: 0.5, color: HX.line } });
-    s.addTable([[hdr("Also covered", { fill: { color: HX.teal } }), hdr("Slide", { align: "center", fill: { color: HX.teal } })]].concat(extra.map((a, i) => row(a[0], a[1], i))),
-      { x: 5.5, y: 4.7, w: 7.2, colW: [5.8, 1.4], rowH: 0.27, border: { type: "solid", pt: 0.5, color: HX.line } });
-  }
-
-  /* ============ 2. EXEC SUMMARY ============ */
-  {
-    const s = content("Opening", "Executive summary", "One governed AI platform answers all seven client asks");
+    const s = content("Pitch", "Problem statement", "The brief, our answer to each ask, and where we prove it");
+    box(s, { x: 0.6, y: 1.6, w: 3.6, h: 5.0, fill: { color: HX.panel }, line: { color: HX.panel } });
+    T(s, "The client's brief", { x: 0.85, y: 1.8, w: 3.1, h: 0.35, fontSize: 14, bold: true, color: C.accent1 });
+    T(s, "“Use AI to bring better quality by doing left-shift.”", { x: 0.85, y: 2.25, w: 3.1, h: 1.3, fontSize: 20, bold: true, italic: true });
+    T(s, "30×", { x: 0.85, y: 4.0, w: 3.1, h: 0.8, fontSize: 44, bold: true, color: C.accent4 });
+    T(s, "Cost of a production defect vs the same defect at the requirement stage (industry rule of thumb)", { x: 0.85, y: 4.85, w: 3.1, h: 1.0, fontSize: 12, color: C.text2 });
     const rows = [
-      ["1", "Ownership", "KPIs in the SOW, fees at risk"],
-      ["2", "Start quality earlier", "AI gate on every story"],
-      ["3", "Stronger engineering tests", "AI tests in every pull request"],
-      ["4", "Visible, tool-agnostic evidence", "Hash-chained Evidence Ledger"],
-      ["5", "Baseline, track, report", "7 KPIs, live dashboard"],
-      ["6", "What we need", "Access, SME time, data, sponsor"],
-      ["7", "Sustain and scale", "2 → 10 → all squads in 12 months"],
+      ["Greater ownership of quality", "KPIs in the SOW, fees at risk", "8"],
+      ["Quality starts earlier", "AI gate on every story", "3, 5"],
+      ["Stronger dev, API, integration, automation tests", "AI tests in every pull request", "3"],
+      ["Evidence visible, tool-agnostic", "Hash-chained Evidence Ledger", "7"],
+      ["Objectives baselined, tracked, reported", "7 KPIs, live dashboard", "7"],
+      ["What Zensar needs from the client", "Access, SME time, data, sponsor", "8"],
+      ["Sustain and scale after the PoC", "2 → 10 → all squads in 12 months", "8"],
+      ["Also: speed · AI security · cost · competition", "Demo, Trust Layer, ₹ and $ costs", "5, 6, 9, 10"],
     ];
-    const data = [[hdr("#", { align: "center", fontSize: 13 }), hdr("Client ask", { fontSize: 13 }), hdr("zenB-0 answer", { fontSize: 13 })]].concat(
-      rows.map((r, i) => [cell(r[0], { bold: true, color: HX.teal, align: "center", fontSize: 16 }), cell(r[1], { fontSize: 16 }), cell(r[2], { bold: true, fontSize: 16 })]
-        .map(c => (i % 2 ? (c.options.fill = { color: HX.panel }, c) : c))));
-    s.addTable(data, { x: 0.6, y: 1.6, w: 12.1, colW: [0.7, 5.0, 6.4], rowH: 0.62, border: { type: "solid", pt: 0.5, color: HX.line } });
+    const data = [[hdr("Client ask", { fontSize: 12.5 }), hdr("zenB-0 answer", { fontSize: 12.5 }), hdr("Slide", { align: "center", fontSize: 12.5 })]]
+      .concat(rows.map((r, i) => { const f = { fill: { color: i === 7 ? HX.tealT : i % 2 ? HX.panel : "FFFFFF" } };
+        return [cell(r[0], Object.assign({ fontSize: 13 }, f)), cell(r[1], Object.assign({ fontSize: 13, bold: true }, f)), cell(r[2], Object.assign({ fontSize: 13, bold: true, color: HX.teal, align: "center" }, f))]; }));
+    s.addTable(data, { x: 4.5, y: 1.6, w: 8.2, colW: [3.7, 3.3, 1.2], rowH: 0.55, border: { type: "solid", pt: 0.5, color: HX.line } });
   }
 
-  /* ============ 3. WHY LEFT SHIFT ============ */
+  /* 3. SOLUTION LIFECYCLE */
   {
-    const s = content("Opening", "The problem", "A defect costs roughly 30× more to fix in production than at the requirement stage");
-    s.addChart(pres.charts.BAR, [{ name: "Relative cost to fix", labels: ["Requirements", "Design", "Build", "System test", "Production"], values: [1, 3, 5, 15, 30] }], {
-      x: 0.6, y: 1.65, w: 7.0, h: 4.8, barDir: "col", chartColors: [HX.slate, HX.slate, HX.slate, HX.amber, HX.red],
-      showTitle: true, title: "Relative cost to fix one defect, by phase found", titleFontSize: 13, titleColor: HX.navy, titleFontFace: "+mn-lt",
-      showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: '0"×"', dataLabelFontSize: 12, dataLabelColor: HX.navy, dataLabelFontFace: "+mn-lt",
-      catAxisLabelColor: HX.slate, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true,
-      valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 60,
-    });
-    const pts = [
-      ["Defects start early, are found late", "Vague stories surface as SIT/UAT failures."],
-      ["Late = expensive", "Rework, retest, redeploy, incidents."],
-      ["AI makes early checks cheap", "Seconds of AI + minutes of review per story."],
-    ];
-    pts.forEach((p, i) => {
-      const y = 1.75 + i * 1.55;
-      T(s, String(i + 1).padStart(2, "0"), { x: 8.1, y, w: 0.6, h: 0.5, fontSize: 22, bold: true, color: C.accent1 });
-      T(s, p[0], { x: 8.75, y, w: 3.95, h: 0.6, fontSize: 15, bold: true });
-      T(s, p[1], { x: 8.75, y: y + 0.62, w: 3.95, h: 0.8, fontSize: 12.5, color: C.text2 });
-    });
-    src(s, "Source: industry rule of thumb on defect cost escalation, commonly attributed to IBM Systems Sciences Institute and NIST (2002). Ratios are indicative.");
-  }
-
-  /* ============ 4. LIFECYCLE ============ */
-  pres.addSection({ title: "Solution" });
-  {
-    const s = content("Solution", "Solution overview", "Seven AI agents add quality at every SDLC stage");
+    const s = content("Pitch", "Solution", "Seven AI agents add quality at every SDLC stage");
     const st = [
-      ["req", "Requirements", "Requirement Agent", "Scores stories, raises PO questions"],
-      ["design", "Design", "Design Review Agent", "Reviews API specs and design"],
+      ["req", "Requirements", "Requirement Agent", "Scores stories, asks the PO"],
+      ["design", "Design", "Design Review Agent", "Checks API specs"],
       ["dev", "Develop", "Dev-Test Agent", "Unit tests for every PR"],
       ["api", "Integration", "API & Integration Agent", "API and contract tests"],
-      ["auto", "Automation", "Automation Agent", "Playwright scripts, self-healing"],
+      ["auto", "Automation", "Automation Agent", "Playwright, flaky-test quarantine"],
       ["gate", "Release", "Release Gate Agent", "Go/no-go with evidence"],
-      ["learn", "Production", "Learn-Right Agent (scale0)", "Incident → new regression test"],
+      ["learn", "Production", "Learn-Right Agent", "Incident → new test"],
     ];
-    const w = 1.63, g = 0.115, x0 = 0.6, y0 = 1.75;
+    const w = 1.63, g = 0.115, x0 = 0.6, y0 = 1.65;
     st.forEach((a, i) => {
       const x = x0 + i * (w + g);
-      rbox(s, { x, y: y0, w, h: 3.05, fill: { color: i === 6 ? HX.tealT : "FFFFFF" }, shadow: shadow() });
+      rbox(s, { x, y: y0, w, h: 3.0, fill: { color: i === 6 ? HX.tealT : "FFFFFF" }, shadow: shadow() });
       s.addImage({ data: I[a[0]], x: x + 0.15, y: y0 + 0.2, w: 0.45, h: 0.45 });
       T(s, String(i + 1).padStart(2, "0"), { x: x + w - 0.6, y: y0 + 0.22, w: 0.45, h: 0.4, fontSize: 12, bold: true, color: C.accent5, align: "right" });
-      T(s, a[1], { x: x + 0.15, y: y0 + 0.8, w: w - 0.3, h: 0.35, fontSize: 14, bold: true });
-      T(s, a[2], { x: x + 0.15, y: y0 + 1.18, w: w - 0.3, h: 0.55, fontSize: 11, bold: true, color: C.accent1 });
-      T(s, a[3], { x: x + 0.15, y: y0 + 1.78, w: w - 0.3, h: 1.2, fontSize: 13, color: C.text2 });
+      T(s, a[1], { x: x + 0.15, y: y0 + 0.8, w: w - 0.3, h: 0.35, fontSize: 15, bold: true });
+      T(s, a[2], { x: x + 0.15, y: y0 + 1.2, w: w - 0.3, h: 0.55, fontSize: 11, bold: true, color: C.accent1 });
+      T(s, a[3], { x: x + 0.15, y: y0 + 1.85, w: w - 0.3, h: 1.0, fontSize: 13, color: C.text2 });
     });
-    // feedback loop: production -> requirements
-    const ly = 5.05;
-    s.addShape(pres.shapes.LINE, { x: x0 + 6 * (w + g) + w / 2, y: y0 + 3.05, w: 0, h: ly - (y0 + 3.05) + 0.2, line: { color: HX.teal, width: 1.5 } });
-    s.addShape(pres.shapes.LINE, { x: x0 + w / 2, y: ly + 0.2, w: 6 * (w + g), h: 0, line: { color: HX.teal, width: 1.5 } });
-    s.addShape(pres.shapes.LINE, { x: x0 + w / 2, y: y0 + 3.05, w: 0, h: ly - (y0 + 3.05) + 0.2, line: { color: HX.teal, width: 1.5, beginArrowType: "triangle" } });
-    T(s, "Closed loop: every production incident becomes a regression test and a refined requirement", { x: 2.6, y: ly - 0.1, w: 8.1, h: 0.28, fontSize: 11, italic: true, color: C.accent1, align: "center", fill: { color: "FFFFFF" } });
-    box(s, { x: 0.6, y: 5.7, w: 12.1, h: 0.75, fill: { color: HX.panel }, line: { color: HX.panel } });
+    const ly = 4.95;
+    s.addShape(pres.shapes.LINE, { x: x0 + 6 * (w + g) + w / 2, y: y0 + 3.0, w: 0, h: ly - (y0 + 3.0), line: { color: HX.teal, width: 1.5 } });
+    s.addShape(pres.shapes.LINE, { x: x0 + w / 2, y: ly, w: 6 * (w + g), h: 0, line: { color: HX.teal, width: 1.5 } });
+    s.addShape(pres.shapes.LINE, { x: x0 + w / 2, y: y0 + 3.0, w: 0, h: ly - (y0 + 3.0), line: { color: HX.teal, width: 1.5, beginArrowType: "triangle" } });
+    T(s, "Closed loop: production incidents become new tests", { x: 3.6, y: ly - 0.14, w: 6.1, h: 0.28, fontSize: 12, italic: true, color: C.accent1, align: "center", fill: { color: "FFFFFF" } });
+    box(s, { x: 0.6, y: 5.5, w: 12.1, h: 0.85, fill: { color: HX.panel }, line: { color: HX.panel } });
     T(s, [
-      { text: "Every agent output  →  ", options: { color: C.text2 } },
+      { text: "Every AI output  →  ", options: { color: C.text2 } },
       { text: "Trust Layer", options: { bold: true, color: C.accent2 } },
-      { text: " (redaction, grounding, policy)  →  ", options: { color: C.text2 } },
+      { text: "  →  ", options: { color: C.text2 } },
       { text: "Human approval", options: { bold: true } },
       { text: "  →  ", options: { color: C.text2 } },
       { text: "Evidence Ledger", options: { bold: true, color: C.accent1 } },
-      { text: " (tamper-evident, tool-agnostic)", options: { color: C.text2 } },
-    ], { x: 0.8, y: 5.7, w: 11.7, h: 0.75, valign: "middle", fontSize: 14 });
+    ], { x: 0.8, y: 5.5, w: 11.7, h: 0.85, valign: "middle", fontSize: 17, align: "center" });
   }
 
-  /* ============ 5. ARCHITECTURE ============ */
+  /* 4. ARCHITECTURE (flow diagram) */
   {
-    const s = content("Solution", "Architecture", "Architecture: proven scale0 engine + trust and evidence layers");
-    const L = 0.6, R = 9.55; // main column width L..R
-    // row 1: channels
-    T(s, "WHERE TEAMS WORK", { x: L, y: 1.6, w: 3, h: 0.25, fontSize: 9, bold: true, color: C.accent5 });
-    ["Jira / Azure DevOps", "IDE & pull requests", "CI/CD pipelines", "Dashboards (Power BI / Grafana)"].forEach((t, i) => {
-      const w = (R - L - 0.3) / 4; box(s, { x: L + i * (w + 0.1), y: 1.87, w, h: 0.5, fill: { color: HX.navyT }, line: { color: HX.navyT } });
-      T(s, t, { x: L + i * (w + 0.1), y: 1.87, w, h: 0.5, fontSize: 12, align: "center", valign: "middle", bold: true });
+    const s = content("Pitch", "Architecture", "Architecture: proven scale0 agent engine, wrapped in a Trust Layer");
+    s_ = s;
+    const lab = (t, x, w) => T(s, t, { x, y: 1.42, w, h: 0.25, fontSize: 10, bold: true, color: C.accent5, charSpacing: 1 });
+    lab("INPUTS", 0.6, 2); lab("ORCHESTRATION  ·  LANGGRAPH (FROM SCALE0)", 3.15, 6); lab("APPROVAL", 9.5, 1.5); lab("OUTPUTS", 11.2, 1.5);
+    // inputs
+    const ins = [["req", "User stories", "Jira / ADO"], ["dev", "Code & PRs", "GitHub / GitLab"], ["api", "API specs", "OpenAPI"], ["chart", "Prod telemetry", "logs & incidents"]];
+    ins.forEach((a, i) => {
+      const y = 1.75 + i * 0.85;
+      box(s, { x: 0.6, y, w: 2.05, h: 0.7, fill: { color: HX.navyT }, line: { color: HX.navyT } });
+      s.addImage({ data: I[a[0]], x: 0.72, y: y + 0.17, w: 0.36, h: 0.36 });
+      T(s, a[1], { x: 1.18, y: y + 0.07, w: 1.45, h: 0.3, fontSize: 12.5, bold: true });
+      T(s, a[2], { x: 1.18, y: y + 0.36, w: 1.45, h: 0.28, fontSize: 10, color: C.text2 });
+      arrow(2.65, y + 0.35, 0.5, 0);
     });
-    // row 2: connectors
-    box(s, { x: L, y: 2.5, w: R - L, h: 0.55, fill: { color: "FFFFFF" } });
-    T(s, [{ text: "Tool-agnostic connectors   ", options: { bold: true } }, { text: "Jira · ADO · GitHub/GitLab · Jenkins · SonarQube · Xray/TestRail · Playwright · Postman/Pact · OpenTelemetry", options: { color: C.text2, fontSize: 11.5 } }],
-      { x: L + 0.15, y: 2.5, w: R - L - 0.3, h: 0.55, valign: "middle", fontSize: 12.5 });
-    // row 3: orchestration
-    box(s, { x: L, y: 3.18, w: R - L, h: 2.0, fill: { color: HX.tealT }, line: { color: HX.teal, width: 1 } });
-    T(s, [{ text: "Agent orchestration  ", options: { bold: true, color: C.accent1 } }, { text: "LangGraph StateGraph · typed state · conditional routing · retry with error feedback · 3-strike human handoff", options: { color: C.text2, fontSize: 11.5 } }],
-      { x: L + 0.15, y: 3.25, w: R - L - 0.3, h: 0.4, fontSize: 12.5 });
-    ["Requirement", "Design Review", "Dev-Test", "API & Integration", "Automation", "Release Gate", "Learn-Right (scale0)"].forEach((t, i) => {
-      const per = 4, w = (R - L - 0.3 - 0.1 * (per - 1)) / per, row = Math.floor(i / per), col = i % per;
-      const x = L + 0.15 + col * (w + 0.1), y = 3.72 + row * 0.66;
-      box(s, { x, y, w, h: 0.55, fill: { color: "FFFFFF" }, line: { color: HX.teal, width: 0.75 } });
-      T(s, t + " Agent", { x, y, w, h: 0.55, fontSize: 11.5, align: "center", valign: "middle", bold: i === 6 });
+    // orchestrator
+    const OX = 3.15, OW = 5.95, OY = 1.75, OH = 3.2;
+    box(s, { x: OX, y: OY, w: OW, h: OH, fill: { color: HX.tealT }, line: { color: HX.teal, width: 1.25 } });
+    box(s, { x: OX + 0.15, y: OY + 0.12, w: OW - 0.3, h: 0.42, fill: { color: HX.amberT }, line: { color: HX.amber, width: 0.75 } });
+    T(s, [{ text: "Trust Layer · IN   ", options: { bold: true, color: C.accent2 } }, { text: "PII & secret redaction · injection guard", options: { color: C.text2 } }], { x: OX + 0.3, y: OY + 0.12, w: OW - 0.6, h: 0.42, fontSize: 12, valign: "middle" });
+    const ag = ["Requirement", "Design Review", "Dev-Test", "API & Integration", "Automation", "Release Gate", "Learn-Right"];
+    ag.forEach((t, i) => {
+      const per = 4, aw = (OW - 0.3 - 0.1 * 3) / per, r = Math.floor(i / per), c = i % per;
+      const x = OX + 0.15 + c * (aw + 0.1), y = OY + 0.7 + r * 0.62;
+      box(s, { x, y, w: aw, h: 0.5, fill: { color: "FFFFFF" }, line: { color: HX.teal, width: 0.75 } });
+      T(s, t, { x, y, w: aw, h: 0.5, fontSize: 11.5, bold: true, align: "center", valign: "middle" });
     });
-    T(s, "Agents run as stateless workers on Kubernetes behind a queue", { x: L + 0.15 + 3 * ((R - L - 0.6) / 4 + 0.1), y: 4.38, w: (R - L - 0.6) / 4, h: 0.55, fontSize: 10, italic: true, color: C.text2, valign: "middle" });
-    // row 4: model gateway
-    box(s, { x: L, y: 5.3, w: R - L, h: 0.55, fill: { color: "FFFFFF" } });
-    T(s, [{ text: "Model gateway   ", options: { bold: true } }, { text: "private endpoint in client tenant (Azure OpenAI / AWS Bedrock / self-hosted) · model router · cache · RAG over client artefacts (pgvector)", options: { color: C.text2, fontSize: 11.5 } }],
-      { x: L + 0.15, y: 5.3, w: R - L - 0.3, h: 0.55, valign: "middle", fontSize: 12.5 });
-    // row 5: ledger
-    box(s, { x: L, y: 5.97, w: R - L, h: 0.55, fill: { color: HX.panel }, line: { color: HX.line } });
-    T(s, [{ text: "Evidence Ledger   ", options: { bold: true, color: C.accent1 } }, { text: "append-only, SHA-256 hash-chained records · open JSON schema · MongoDB / PostgreSQL", options: { color: C.text2, fontSize: 11.5 } }],
-      { x: L + 0.15, y: 5.97, w: R - L - 0.3, h: 0.55, valign: "middle", fontSize: 12.5 });
-    // trust layer column
-    const TX = 9.75, TW = 2.95;
-    box(s, { x: TX, y: 2.5, w: TW, h: 4.02, fill: { color: HX.amberT }, line: { color: HX.amber, width: 1 } });
-    T(s, "Trust Layer", { x: TX + 0.15, y: 2.6, w: TW - 0.3, h: 0.4, fontSize: 15, bold: true, color: C.accent2 });
-    T(s, "Applied to every model call, in and out", { x: TX + 0.15, y: 2.98, w: TW - 0.3, h: 0.3, fontSize: 10.5, italic: true, color: C.text2 });
-    ["PII & secret redaction", "Prompt-injection guard", "Grounding & citation check", "Execute-to-verify", "Policy gate & RBAC", "Human approval", "Prompt / response audit"].forEach((t, i) => {
-      T(s, t, { x: TX + 0.15, y: 3.38 + i * 0.43, w: TW - 0.3, h: 0.38, fontSize: 12, bullet: { indent: 12 } });
+    T(s, "retry with error feedback · 3 strikes → human", { x: OX + 0.15 + 3 * ((OW - 0.6) / 4 + 0.1), y: OY + 1.32, w: (OW - 0.6) / 4, h: 0.5, fontSize: 9.5, italic: true, color: C.text2, valign: "middle", align: "center" });
+    box(s, { x: OX + 0.15, y: OY + 2.0, w: OW - 0.3, h: 0.42, fill: { color: HX.amberT }, line: { color: HX.amber, width: 0.75 } });
+    T(s, [{ text: "Trust Layer · OUT   ", options: { bold: true, color: C.accent2 } }, { text: "grounding check · run-to-verify · policy", options: { color: C.text2 } }], { x: OX + 0.3, y: OY + 2.0, w: OW - 0.6, h: 0.42, fontSize: 12, valign: "middle" });
+    T(s, "Stateless agent workers on Kubernetes, behind a queue", { x: OX + 0.15, y: OY + 2.6, w: OW - 0.3, h: 0.4, fontSize: 11, italic: true, color: C.text2, align: "center", valign: "middle" });
+    // model gateway
+    s.addShape(pres.shapes.LINE, { x: OX + OW / 2, y: OY + OH, w: 0, h: 0.4, line: { color: HX.slate, width: 1.25, beginArrowType: "triangle", endArrowType: "triangle" } });
+    box(s, { x: OX, y: 5.35, w: OW, h: 0.75, fill: { color: "FFFFFF" }, line: { color: HX.slate, width: 0.75 } });
+    s.addImage({ data: I.cloud, x: OX + 0.2, y: 5.53, w: 0.4, h: 0.4 });
+    T(s, [{ text: "Model gateway  ", options: { bold: true } }, { text: "private LLM in client tenant · small-model router · RAG on client artefacts", options: { color: C.text2, fontSize: 11.5 } }], { x: OX + 0.75, y: 5.35, w: OW - 0.9, h: 0.75, fontSize: 13, valign: "middle" });
+    // approval
+    arrow(OX + OW, 3.35, 0.4, 0);
+    s.addShape(pres.shapes.OVAL, { x: 9.55, y: 2.65, w: 1.4, h: 1.4, fill: { color: HX.teal }, line: { color: HX.teal } });
+    s.addImage({ data: I.userW, x: 10.05, y: 2.82, w: 0.4, h: 0.4 });
+    T(s, "Human approval", { x: 9.55, y: 3.25, w: 1.4, h: 0.6, fontSize: 11.5, bold: true, color: C.background1, align: "center", valign: "middle" });
+    // outputs
+    const outs = [["gate", "Quality gates", "DoR / DoD"], ["link", "Evidence Ledger", "SHA-256 hash chain"], ["chart", "Dashboards", "KPIs & evidence pack"]];
+    outs.forEach((a, i) => {
+      const y = 1.75 + i * 1.1;
+      box(s, { x: 11.2, y, w: 1.5, h: 0.95, fill: { color: "FFFFFF" }, line: { color: HX.teal, width: 1 } });
+      s.addImage({ data: I[a[0]], x: 11.3, y: y + 0.1, w: 0.3, h: 0.3 });
+      T(s, a[1], { x: 11.3, y: y + 0.42, w: 1.35, h: 0.25, fontSize: 11.5, bold: true });
+      T(s, a[2], { x: 11.3, y: y + 0.66, w: 1.35, h: 0.25, fontSize: 9.5, color: C.text2 });
+      s.addShape(pres.shapes.LINE, { x: 10.95, y: Math.min(3.35, y + 0.47), w: 0.25, h: Math.abs(y + 0.47 - 3.35), flipV: y + 0.47 < 3.35, line: { color: HX.slate, width: 1.25, endArrowType: "triangle" } });
     });
-    src(s, "Reused from scale0 (Tejas Ghoti, AIOps hackathon winner): LangGraph state machine, guardrail nodes, Jira/e-mail human handoff, MongoDB audit tracker, Next.js dashboard. See appendix A1.");
+    // learn-right loop
+    const LY = 6.45;
+    s.addShape(pres.shapes.LINE, { x: 11.95, y: 5.05, w: 0, h: LY - 5.05, line: { color: HX.teal, width: 1.5, dashType: "dash" } });
+    s.addShape(pres.shapes.LINE, { x: 1.6, y: LY, w: 10.35, h: 0, line: { color: HX.teal, width: 1.5, dashType: "dash" } });
+    s.addShape(pres.shapes.LINE, { x: 1.6, y: 5.0, w: 0, h: LY - 5.0, line: { color: HX.teal, width: 1.5, dashType: "dash", beginArrowType: "triangle" } });
+    T(s, "Learn-right loop: production incidents → new regression tests", { x: 3.9, y: LY - 0.15, w: 5.4, h: 0.3, fontSize: 11, italic: true, color: C.accent1, align: "center", fill: { color: "FFFFFF" } });
   }
 
-  /* ============ 6. TIME TO GENERATE ============ */
+  /* 5. DEMO + SPEED */
   {
-    const s = content("Solution", "Speed", "AI turns days of test work into minutes");
-    const rows = [
-      ["Requirement assessment (per story)", "45 min", "< 1 min", "5 min", "~87%"],
-      ["Test-scenario design (15 scenarios)", "3 h", "1–2 min", "15 min", "~90%"],
-      ["API test suite (20 endpoints, from OpenAPI)", "2–3 days", "5–10 min", "2 h", "~89%"],
-      ["Unit tests for one pull request", "1–2 h", "2–3 min", "10 min", "~86%"],
-      ["Release evidence pack + traceability", "1–2 days", "Real time", "30 min", "~96%"],
-      ["Production incident → regression test", "1 day", "< 5 min", "20 min", "~95%"],
-    ];
-    const data = [[hdr("Activity"), hdr("Manual today", { align: "center" }), hdr("AI generation", { align: "center" }), hdr("Human review", { align: "center" }), hdr("Effort saved", { align: "center" })]]
-      .concat(rows.map((r, i) => r.map((v, j) => cell(v, { fontSize: 12.5, align: j ? "center" : "left", bold: j === 4, color: j === 4 ? HX.green : HX.navy, fill: { color: i % 2 ? HX.panel : "FFFFFF" } }))));
-    s.addTable(data, { x: 0.6, y: 1.65, w: 8.4, colW: [3.4, 1.25, 1.25, 1.25, 1.25], rowH: 0.62, border: { type: "solid", pt: 0.5, color: HX.line } });
-    const stat = (y, big, lab) => { box(s, { x: 9.4, y, w: 3.3, h: 1.45, fill: { color: HX.panel }, line: { color: HX.panel } });
-      T(s, big, { x: 9.6, y: y + 0.12, w: 3.0, h: 0.7, fontSize: 34, bold: true, color: C.accent1 }); T(s, lab, { x: 9.6, y: y + 0.82, w: 3.0, h: 0.55, fontSize: 12, color: C.text2 }); };
-    stat(1.65, "20–90 s", "AI generation time per story with a hosted LLM");
-    stat(3.25, "< 10 ms", "Prototype rule engine, end to end, per story (measured)");
-    stat(4.85, "8 weeks", "From kickoff to measured results on two squads");
-    src(s, "Manual and AI times are planning estimates for a typical squad. The PoC measures actual values against the client baseline.");
-  }
-
-  /* ============ 7. REQUIREMENTS & DESIGN ============ */
-  pres.addSection({ title: "Shift-left in delivery" });
-  {
-    const s = content("Shift-left in delivery", "Earlier quality: requirements and design", "Quality starts before code: every story is checked first");
-    const caps = [
-      ["req", "Story quality scoring", "0–100 score; low scores cannot enter the sprint"],
-      ["search", "Ambiguity and NFR gap detection", "Flags words like fast, secure, etc."],
-      ["design", "Design and API spec review", "OpenAPI and OWASP API Top 10 checks"],
-      ["link", "Traceability from day one", "Every test cites its requirement"],
-    ];
-    caps.forEach((c, i) => {
-      const y = 1.7 + i * 1.18;
-      s.addImage({ data: I[c[0]], x: 0.65, y: y + 0.05, w: 0.42, h: 0.42 });
-      T(s, c[1], { x: 1.3, y, w: 4.6, h: 0.38, fontSize: 15, bold: true });
-      T(s, c[2], { x: 1.3, y: y + 0.42, w: 4.6, h: 0.6, fontSize: 14, color: C.text2 });
-    });
-    s.addImage({ path: SHOTS + "/deck-transfer-req.png", x: 6.3, y: 1.7, w: 6.4, h: 3.93, shadow: shadow(), altText: "Prototype requirement assessment of a vague fund-transfer story: score 18, ten defects" });
-    T(s, [{ text: "Prototype result: ", options: { bold: true } }, { text: "vague story scores 18/100, 10 defects found before coding.", options: { color: C.text2 } }],
-      { x: 6.3, y: 5.8, w: 6.4, h: 0.7, fontSize: 12 });
-  }
-
-  /* ============ 8. DEV / API / INTEGRATION / AUTOMATION ============ */
-  {
-    const s = content("Shift-left in delivery", "Stronger engineering tests", "Stronger developer, API, integration and automation testing");
-    const cards = [
-      ["dev", "Developer testing", ["Unit tests for every PR", "Coverage ≥ 80% gate"], "JUnit · pytest · Jest"],
-      ["api", "API testing", ["Generated from OpenAPI", "Runs on every build"], "REST Assured · Playwright API · Newman"],
-      ["layers", "Integration testing", ["Contract tests (Pact)", "Mocks + masked test data"], "Pact · WireMock · Testcontainers"],
-      ["auto", "Automation", ["Scenarios → Playwright code", "Flaky tests quarantined"], "Playwright · Selenium · Cucumber"],
-    ];
-    cards.forEach((c, i) => {
-      const x = 0.6 + (i % 2) * 6.15, y = 1.65 + Math.floor(i / 2) * 2.3, w = 5.95, h = 2.1;
-      rbox(s, { x, y, w, h, shadow: shadow() });
-      s.addImage({ data: I[c[0]], x: x + 0.25, y: y + 0.25, w: 0.42, h: 0.42 });
-      T(s, c[1], { x: x + 0.85, y: y + 0.25, w: w - 1.1, h: 0.42, fontSize: 16, bold: true, valign: "middle" });
-      T(s, c[2].map((t, j) => ({ text: t, options: { bullet: { indent: 14 }, breakLine: j < c[2].length - 1 } })), { x: x + 0.85, y: y + 0.75, w: w - 1.1, h: 0.95, fontSize: 15, color: C.text2, paraSpaceAfter: 4 });
-      T(s, c[3], { x: x + 0.85, y: y + 1.72, w: w - 1.1, h: 0.28, fontSize: 10.5, color: C.accent1, bold: true });
-    });
-    box(s, { x: 0.6, y: 6.25, w: 12.1, h: 0.5, fill: { color: HX.panel }, line: { color: HX.panel } });
-    T(s, [{ text: "CI quality gate:  ", options: { bold: true } }, { text: "coverage ≥ 80%  ·  0 critical security issues  ·  contract tests green", options: { color: C.text2 } }],
-      { x: 0.8, y: 6.25, w: 11.7, h: 0.5, fontSize: 12.5, valign: "middle" });
-  }
-
-  /* ============ 9. DEMO ============ */
-  {
-    const s = content("Shift-left in delivery", "Live demo", "Live demo: the working prototype");
-    s.addImage({ path: SHOTS + "/deck-attack-trust.png", x: 0.6, y: 1.65, w: 7.7, h: 4.72, shadow: shadow(), altText: "Prototype Trust Layer view: PII and API key redacted, prompt injection quarantined, hallucinated test rejected" });
-    const steps = [
-      ["Run 1 · Login story", "Score 81 · 6 grounded tests in Gherkin and Playwright, each traced to a requirement ID"],
-      ["Run 2 · Vague transfer story", "Blocked at 18/100 · 10 clarifying questions sent to the PO"],
-      ["Run 3 · Poisoned story", "PII and API key redacted · injection quarantined · hallucinated test rejected"],
-      ["Evidence Ledger", "Edit one record → verification pinpoints the tampered entry"],
-    ];
+    const s = content("Pitch", "Live demo", "Live demo: the working prototype, and how much faster it is");
+    s.addImage({ path: SHOTS + "/deck-attack-trust.png", x: 0.6, y: 1.6, w: 7.0, h: 4.29, shadow: shadow(), altText: "Prototype Trust Layer view" });
+    T(s, "prototype/index.html · runs offline", { x: 0.6, y: 6.0, w: 7, h: 0.3, fontSize: 10.5, italic: true, color: C.accent5 });
+    const steps = [["Good story", "Score 81 · 6 traced tests"], ["Vague story", "Blocked at 18 · 10 PO questions"], ["Poisoned story", "PII hidden · injection & fake test blocked"], ["Ledger", "Tampering detected"]];
     steps.forEach((st, i) => {
-      const y = 1.65 + i * 1.18;
-      s.addShape(pres.shapes.OVAL, { x: 8.7, y, w: 0.42, h: 0.42, fill: { color: HX.teal }, line: { color: HX.teal } });
-      T(s, String(i + 1), { x: 8.7, y, w: 0.42, h: 0.42, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle" });
-      T(s, st[0], { x: 9.3, y: y - 0.02, w: 3.4, h: 0.35, fontSize: 14, bold: true });
-      T(s, st[1], { x: 9.3, y: y + 0.36, w: 3.4, h: 0.75, fontSize: 11.5, color: C.text2 });
+      const y = 1.6 + i * 0.68;
+      s.addShape(pres.shapes.OVAL, { x: 8.0, y, w: 0.42, h: 0.42, fill: { color: HX.teal }, line: { color: HX.teal } });
+      T(s, String(i + 1), { x: 8.0, y, w: 0.42, h: 0.42, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle" });
+      T(s, st[0], { x: 8.6, y: y - 0.04, w: 4.1, h: 0.28, fontSize: 14, bold: true });
+      T(s, st[1], { x: 8.6, y: y + 0.24, w: 4.1, h: 0.28, fontSize: 12, color: C.text2 });
     });
-    T(s, "prototype/index.html · runs offline · no API key needed", { x: 8.7, y: 6.4, w: 4.0, h: 0.3, fontSize: 10, italic: true, color: C.accent5 });
+    const sp = [["Story review", "45 min", "6 min"], ["Test design", "3 h", "17 min"], ["API test suite", "2–3 days", "~2 h"], ["Evidence pack", "1–2 days", "real time"]];
+    s.addTable([[hdr("Task", { fontSize: 12 }), hdr("Manual", { align: "center", fontSize: 12 }), hdr("zenB-0", { align: "center", fontSize: 12, fill: { color: HX.teal } })]]
+      .concat(sp.map((r, i) => r.map((v, j) => cell(v, { fontSize: 12.5, align: j ? "center" : "left", bold: j === 2, color: j === 2 ? HX.teal : HX.navy, fill: { color: i % 2 ? HX.panel : "FFFFFF" } })))),
+      { x: 8.0, y: 4.45, w: 4.7, colW: [1.9, 1.4, 1.4], rowH: 0.36, border: { type: "solid", pt: 0.5, color: HX.line } });
+    T(s, "Includes human review · planning estimates, measured in the PoC", { x: 8.0, y: 6.3, w: 4.7, h: 0.3, fontSize: 9.5, italic: true, color: C.accent5 });
   }
 
-  /* ============ 10. TRUST LAYER ============ */
-  pres.addSection({ title: "Governance and evidence" });
+  /* 6. TRUST LAYER */
   {
-    const s = content("Governance and evidence", "AI security and hallucination control", "Five safety layers stop hallucinations before they reach the code");
-    const layers = [
-      ["1", "Data protection", "PII and secrets removed; private model, no training on your data"],
-      ["2", "Input guard", "Prompt-injection attempts quarantined"],
-      ["3", "Grounding and verification", "Every output must cite a source and must run"],
-      ["4", "Policy and human gate", "AI never approves its own work; 3 strikes → human"],
-      ["5", "Audit", "Every prompt and decision logged"],
-    ];
+    const s = content("Pitch", "AI security and hallucination control", "Five safety layers stop hallucinations before they reach the code");
+    const layers = [["1", "Data protection", "PII and secrets removed; private model, no training on your data"], ["2", "Input guard", "Prompt-injection attempts quarantined"], ["3", "Grounding", "Every output must cite a source and must run"], ["4", "Human gate", "AI never approves its own work; 3 strikes → human"], ["5", "Audit", "Every prompt and decision logged"]];
     layers.forEach((l, i) => {
-      const y = 1.65 + i * 0.93, ind = i * 0.12;
-      box(s, { x: 0.6 + ind, y, w: 8.0 - 2 * ind, h: 0.8, fill: { color: i % 2 ? HX.panel : "FFFFFF" } });
-      s.addShape(pres.shapes.RECTANGLE, { x: 0.6 + ind, y, w: 0.6, h: 0.8, fill: { color: HX.amber }, line: { color: HX.amber } });
-      T(s, l[0], { x: 0.6 + ind, y, w: 0.6, h: 0.8, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle" });
-      T(s, l[1], { x: 1.35 + ind, y: y + 0.08, w: 7.1 - 2 * ind, h: 0.3, fontSize: 13.5, bold: true });
-      T(s, l[2], { x: 1.35 + ind, y: y + 0.4, w: 7.1 - 2 * ind, h: 0.36, fontSize: 13, color: C.text2 });
+      const y = 1.65 + i * 0.95, ind = i * 0.12;
+      box(s, { x: 0.6 + ind, y, w: 8.0 - 2 * ind, h: 0.82, fill: { color: i % 2 ? HX.panel : "FFFFFF" } });
+      s.addShape(pres.shapes.RECTANGLE, { x: 0.6 + ind, y, w: 0.65, h: 0.82, fill: { color: HX.amber }, line: { color: HX.amber } });
+      T(s, l[0], { x: 0.6 + ind, y, w: 0.65, h: 0.82, fontSize: 20, bold: true, color: C.background1, align: "center", valign: "middle" });
+      T(s, l[1], { x: 1.45 + ind, y: y + 0.08, w: 7.0 - 2 * ind, h: 0.32, fontSize: 15, bold: true });
+      T(s, l[2], { x: 1.45 + ind, y: y + 0.42, w: 7.0 - 2 * ind, h: 0.34, fontSize: 13, color: C.text2 });
     });
-    box(s, { x: 9.0, y: 1.65, w: 3.7, h: 3.6, fill: { color: HX.tealT }, line: { color: HX.tealT } });
-    T(s, "Hallucination KPIs", { x: 9.2, y: 1.8, w: 3.3, h: 0.35, fontSize: 15, bold: true, color: C.accent1 });
-    [["≤ 2%", "hallucination escape rate after the gate"], ["≥ 80%", "AI output accepted by human reviewers"], ["100%", "AI artefacts with a source citation"]].forEach((k, i) => {
-      T(s, k[0], { x: 9.2, y: 2.3 + i * 0.95, w: 3.3, h: 0.5, fontSize: 26, bold: true });
-      T(s, k[1], { x: 9.2, y: 2.78 + i * 0.95, w: 3.3, h: 0.4, fontSize: 11.5, color: C.text2 });
+    box(s, { x: 9.0, y: 1.65, w: 3.7, h: 3.65, fill: { color: HX.tealT }, line: { color: HX.tealT } });
+    T(s, "Targets", { x: 9.2, y: 1.8, w: 3.3, h: 0.35, fontSize: 15, bold: true, color: C.accent1 });
+    [["≤ 2%", "hallucinations escaping the gate"], ["≥ 80%", "AI output accepted by reviewers"], ["100%", "outputs with a source citation"]].forEach((k, i) => {
+      T(s, k[0], { x: 9.2, y: 2.3 + i * 0.97, w: 3.3, h: 0.5, fontSize: 28, bold: true });
+      T(s, k[1], { x: 9.2, y: 2.8 + i * 0.97, w: 3.3, h: 0.35, fontSize: 12, color: C.text2 });
     });
-    T(s, "Aligned to", { x: 9.0, y: 5.4, w: 3.7, h: 0.3, fontSize: 11, bold: true, color: C.accent5 });
-    T(s, "OWASP Top 10 for LLM Applications · NIST AI RMF 1.0 · ISO/IEC 42001 · India DPDP Act 2023 · GDPR", { x: 9.0, y: 5.7, w: 3.7, h: 0.8, fontSize: 11, color: C.text2 });
+    T(s, "Aligned to OWASP LLM Top 10 · NIST AI RMF · ISO/IEC 42001 · DPDP Act 2023", { x: 9.0, y: 5.5, w: 3.7, h: 0.8, fontSize: 11.5, color: C.text2 });
   }
 
-  /* ============ 11. EVIDENCE ============ */
+  /* 7. EVIDENCE + MEASURES */
   {
-    const s = content("Governance and evidence", "Quality evidence", "Evidence is automatic, tool-agnostic and tamper-proof");
-    const cols = [
-      ["Sources", ["Jira / ADO", "GitHub / GitLab", "Jenkins / Actions", "SonarQube", "Xray / TestRail", "zenB-0 agents"], "FFFFFF"],
-      ["Adapters", ["Normalise to an open JSON evidence schema", "No tool lock-in: switch tools, keep history"], "FFFFFF"],
-      ["Evidence Ledger", ["Append-only records", "hash = SHA-256(prev_hash + record)", "Any edit breaks the chain"], HX.tealT],
-      ["Outputs", ["Live quality dashboard", "Release evidence pack (auto-generated)", "Audit and compliance export"], "FFFFFF"],
-    ];
-    const w = 2.75, g = 0.37;
-    cols.forEach((c, i) => {
-      const x = 0.6 + i * (w + g);
-      box(s, { x, y: 1.65, w, h: 2.6, fill: { color: c[2] }, line: { color: i === 2 ? HX.teal : HX.line, width: i === 2 ? 1 : 0.75 } });
-      T(s, c[0], { x: x + 0.15, y: 1.75, w: w - 0.3, h: 0.35, fontSize: 15, bold: true, color: i === 2 ? C.accent1 : C.text1 });
-      T(s, c[1].map((t, j) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < c[1].length - 1 } })), { x: x + 0.15, y: 2.18, w: w - 0.3, h: 2.0, fontSize: 12, color: C.text2, paraSpaceAfter: 3 });
-      if (i < 3) s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: x + w + 0.1, y: 2.8, w: 0.17, h: 0.3, rotate: 0, flipH: false, fill: { color: HX.teal }, line: { color: HX.teal } });
+    const s = content("Pitch", "Evidence and measures", "Evidence is automatic and tamper-proof; KPIs are baselined in 2 weeks");
+    const flow = [["Sources", "Jira · GitHub · Jenkins · SonarQube · Xray · agents", "FFFFFF"], ["Adapters", "One open JSON schema: no tool lock-in", "FFFFFF"], ["Evidence Ledger", "hash = SHA-256(previous + record)", HX.tealT], ["Outputs", "Dashboard · release evidence pack · audit export", "FFFFFF"]];
+    flow.forEach((f, i) => {
+      const y = 1.65 + i * 1.22;
+      box(s, { x: 0.6, y, w: 5.3, h: 0.95, fill: { color: f[2] }, line: { color: i === 2 ? HX.teal : HX.line, width: i === 2 ? 1.25 : 0.75 } });
+      T(s, f[0], { x: 0.8, y: y + 0.1, w: 4.9, h: 0.35, fontSize: 15, bold: true, color: i === 2 ? C.accent1 : C.text1 });
+      T(s, f[1], { x: 0.8, y: y + 0.48, w: 4.9, h: 0.4, fontSize: 12.5, color: C.text2 });
+      if (i < 3) s.addShape(pres.shapes.LINE, { x: 3.25, y: y + 0.95, w: 0, h: 0.27, line: { color: HX.slate, width: 1.25, endArrowType: "triangle" } });
     });
-    T(s, "Sample evidence record", { x: 0.6, y: 4.45, w: 5, h: 0.3, fontSize: 12, bold: true });
-    const json = `{ "seq": 21, "event": "REQUIREMENT_ASSESSED", "actor": "Requirement Agent",
-  "story": "PAY-1042", "model": "gpt-class@client-tenant v2026-11", "result": "score 81, 3 defects",
-  "payload_hash": "e0c8d3ae82…", "prev_hash": "d0e1cbc393…", "hash": "8c6220dab2…" }`;
-    T(s, json, { x: 0.6, y: 4.78, w: 12.1, h: 1.3, fontSize: 10.5, fontFace: "Courier New", color: C.background1, fill: { color: HX.navy }, margin: [6, 8, 6, 8], valign: "middle" });
-  }
-
-  /* ============ 12. OBJECTIVES & MEASURES ============ */
-  pres.addSection({ title: "Commitment and commercials" });
-  {
-    const s = content("Commitment and commercials", "Objectives and measures", "KPIs baselined in 2 weeks, then tracked live");
-    const k = [
-      ["Defect removal efficiency (DRE)", "Pre-release defects ÷ all defects", "78%", "≥ 90%"],
-      ["Defect leakage to UAT / production", "UAT + prod defects ÷ all defects", "22%", "≤ 12%"],
-      ["Requirement defects found before coding", "Caught at DoR ÷ requirement-origin defects", "15%", "≥ 45%"],
-      ["Regression automation coverage", "Automated ÷ total regression cases", "35%", "≥ 70%"],
-      ["Coverage on new code", "From CI, per pull request", "55%", "≥ 80%"],
-      ["AI output acceptance rate", "Accepted ÷ reviewed AI artefacts", "n/a", "≥ 80%"],
-      ["Hallucination escape rate", "Ungrounded output found after gate", "n/a", "≤ 2%"],
-    ];
-    const data = [[hdr("KPI"), hdr("Formula / source"), hdr("Baseline*", { align: "center" }), hdr("PoC target", { align: "center" })]]
-      .concat(k.map((r, i) => r.map((v, j) => cell(v, { fontSize: 12, align: j > 1 ? "center" : "left", bold: j === 3 || j === 0, color: j === 3 ? HX.teal : (j === 1 ? HX.slate : HX.navy), fill: { color: i % 2 ? HX.panel : "FFFFFF" } }))));
-    s.addTable(data, { x: 0.6, y: 1.6, w: 12.1, colW: [4.2, 4.7, 1.6, 1.6], rowH: 0.44, border: { type: "solid", pt: 0.5, color: HX.line } });
-    const cad = [["Baseline", "Weeks 1–2 · 3–6 months of Jira/CI data · signed off"], ["Track", "Live dashboard from the Evidence Ledger"], ["Review", "Weekly quality review with squad leads"], ["Report", "Monthly steering report · quarterly business review"]];
+    const k = [["Defect removal efficiency", "78%", "≥ 90%"], ["Leakage to UAT / prod", "22%", "≤ 12%"], ["Req. defects found pre-code", "15%", "≥ 45%"], ["Regression automation", "35%", "≥ 70%"], ["Coverage on new code", "55%", "≥ 80%"], ["Hallucination escape", "n/a", "≤ 2%"]];
+    s.addTable([[hdr("KPI", { fontSize: 12.5 }), hdr("Baseline*", { align: "center", fontSize: 12.5 }), hdr("Target", { align: "center", fontSize: 12.5 })]]
+      .concat(k.map((r, i) => r.map((v, j) => cell(v, { fontSize: 13, align: j ? "center" : "left", bold: j !== 1, color: j === 2 ? HX.teal : HX.navy, fill: { color: i % 2 ? HX.panel : "FFFFFF" } })))),
+      { x: 6.4, y: 1.65, w: 6.3, colW: [3.5, 1.4, 1.4], rowH: 0.5, border: { type: "solid", pt: 0.5, color: HX.line } });
+    const cad = ["Baseline", "Track live", "Weekly review", "Monthly report"];
     cad.forEach((c, i) => {
-      const x = 0.6 + i * 3.05;
-      s.addShape(pres.shapes.CHEVRON, { x, y: 5.3, w: 2.95, h: 0.95, fill: { color: i === 0 ? HX.teal : HX.tealT }, line: { color: i === 0 ? HX.teal : HX.tealT } });
-      T(s, c[0], { x: x + 0.4, y: 5.36, w: 2.2, h: 0.32, fontSize: 13, bold: true, color: i === 0 ? C.background1 : C.text1 });
-      T(s, c[1], { x: x + 0.4, y: 5.67, w: 2.2, h: 0.55, fontSize: 10, color: i === 0 ? C.background1 : C.text2 });
+      const x = 6.4 + i * 1.58;
+      s.addShape(pres.shapes.CHEVRON, { x, y: 5.4, w: 1.55, h: 0.6, fill: { color: i === 0 ? HX.teal : HX.tealT }, line: { color: i === 0 ? HX.teal : HX.tealT } });
+      T(s, c, { x: x + 0.22, y: 5.4, w: 1.15, h: 0.6, fontSize: 11, bold: true, align: "center", valign: "middle", color: i === 0 ? C.background1 : C.text1 });
     });
-    src(s, "*Baseline values are illustrative placeholders, replaced by the client's measured baseline in PoC weeks 1–2.", 6.4);
+    T(s, "*Illustrative; computed from the client's last 3–6 months of data in weeks 1–2", { x: 6.4, y: 6.15, w: 6.3, h: 0.3, fontSize: 9.5, italic: true, color: C.accent5 });
   }
 
-  /* ============ 13. OWNERSHIP & NEEDS ============ */
+  /* 8. OWNERSHIP + NEEDS + ROADMAP */
   {
-    const s = content("Commitment and commercials", "Ownership and partnership", "Zensar owns the quality outcome; we need five things from you");
-    const col = (x, head, ico, fill, items) => {
-      box(s, { x, y: 1.65, w: 5.95, h: 4.95, fill: { color: fill }, line: { color: fill } });
-      s.addImage({ data: I[ico], x: x + 0.3, y: 1.85, w: 0.45, h: 0.45 });
-      T(s, head, { x: x + 0.9, y: 1.85, w: 4.8, h: 0.45, fontSize: 17, bold: true, valign: "middle" });
-      items.forEach((it, i) => {
-        const y = 2.55 + i * 0.8;
-        T(s, it[0], { x: x + 0.3, y, w: 5.4, h: 0.32, fontSize: 13.5, bold: true });
-        T(s, it[1], { x: x + 0.3, y: y + 0.34, w: 5.4, h: 0.4, fontSize: 13.5, color: C.text2 });
-      });
+    const s = content("Pitch", "Ownership, client needs and roadmap", "We own the outcome, need five things from you, and scale in 12 months");
+    const col = (x, w, head, ico, fill, items) => {
+      box(s, { x, y: 1.6, w, h: 4.4, fill: { color: fill }, line: { color: fill } });
+      s.addImage({ data: I[ico], x: x + 0.25, y: 1.8, w: 0.42, h: 0.42 });
+      T(s, head, { x: x + 0.8, y: 1.8, w: w - 1.0, h: 0.42, fontSize: 16, bold: true, valign: "middle" });
+      T(s, bullets(items), { x: x + 0.25, y: 2.45, w: w - 0.45, h: 3.4, fontSize: 14, color: C.text2, paraSpaceAfter: 10 });
     };
-    col(0.6, "Zensar commits to", "hand", HX.tealT, [
-      ["Outcome-based SOW", "10–15% of fees tied to KPIs"],
-      ["Named accountability", "One QE lead owns each pod"],
-      ["Evidence in Definition of Done", "No evidence, no closure"],
-      ["Escaped-defect warranty", "30 days, at Zensar's cost"],
-      ["Co-funded PoC", "Zensar pays 50%"],
-    ]);
-    col(6.75, "We need from the client", "users", HX.panel, [
-      ["Access", "Jira, repos, CI/CD, test envs, prod logs"],
-      ["People time", "PO/SME: 2 hrs per squad per week"],
-      ["Historical data", "3–6 months of defect data"],
-      ["AI governance sign-off", "Approve AI policy and hosting"],
-      ["Sponsor and pilot", "1 sponsor, 2 pilot squads"],
-    ]);
+    col(0.6, 3.9, "Zensar commits", "hand", HX.tealT, ["10–15% of fees tied to KPIs", "One QE lead owns each pod", "No evidence, no story closure", "30-day escaped-defect fix", "Zensar co-funds 50% of PoC"]);
+    col(4.7, 3.9, "We need from you", "users", HX.panel, ["Access: Jira, repos, CI/CD, prod logs", "PO/SME 2 hrs per squad per week", "3–6 months of defect data", "AI policy & hosting sign-off", "1 sponsor + 2 pilot squads"]);
+    box(s, { x: 8.8, y: 1.6, w: 3.9, h: 4.4, fill: { color: "FFFFFF" } });
+    s.addImage({ data: I.road, x: 9.05, y: 1.8, w: 0.42, h: 0.42 });
+    T(s, "Roadmap", { x: 9.6, y: 1.8, w: 2.9, h: 0.42, fontSize: 16, bold: true, valign: "middle" });
+    const rm = [["Wk 1–2", "Baseline & setup"], ["Wk 3–6", "Live in 2 squads"], ["Wk 7–8", "Measure · go/no-go"], ["M 3–6", "10 squads + CoE"], ["M 6–12", "Enterprise rollout"]];
+    s.addShape(pres.shapes.LINE, { x: 9.24, y: 2.6, w: 0, h: 3.0, line: { color: HX.teal, width: 1.5 } });
+    rm.forEach((r, i) => {
+      const y = 2.5 + i * 0.66;
+      s.addShape(pres.shapes.OVAL, { x: 9.15, y: y + 0.07, w: 0.18, h: 0.18, fill: { color: i < 3 ? HX.teal : HX.navy }, line: { color: "FFFFFF", width: 1 } });
+      T(s, r[0], { x: 9.5, y, w: 0.95, h: 0.32, fontSize: 12.5, bold: true, color: C.accent1 });
+      T(s, r[1], { x: 10.45, y, w: 2.2, h: 0.32, fontSize: 13 });
+    });
+    box(s, { x: 0.6, y: 6.15, w: 12.1, h: 0.5, fill: { color: HX.panel }, line: { color: HX.panel } });
+    T(s, [{ text: "Sustained by:  ", options: { bold: true } }, { text: "stateless agents on Kubernetes · small-model routing · prompts versioned in Git · champions network", options: { color: C.text2 } }], { x: 0.8, y: 6.15, w: 11.7, h: 0.5, fontSize: 13, valign: "middle" });
   }
 
-  /* ============ 14. ROADMAP ============ */
+  /* 9. COST + BUSINESS MODEL */
   {
-    const s = content("Commitment and commercials", "Roadmap", "8-week PoC on two squads, then enterprise scale in 12 months");
-    // timeline axis: months 0..12 mapped to x 3.0..12.7
-    const X = m => 3.0 + m * (9.7 / 12);
-    ["M0", "M2", "M4", "M6", "M8", "M10", "M12"].forEach((m, i) => T(s, m, { x: X(i * 2) - 0.3, y: 1.6, w: 0.6, h: 0.25, fontSize: 10, color: C.accent5, align: "center" }));
-    const bars = [
-      ["PoC · baseline & setup", "Weeks 1–2", 0, 0.5, HX.teal],
-      ["PoC · agents live, 2 squads", "Weeks 3–6", 0.5, 1.5, HX.teal],
-      ["PoC · measure & go/no-go", "Weeks 7–8", 1.5, 2, HX.teal],
-      ["Phase 2 · scale to 10 squads + CoE", "Months 3–6", 2, 6, HX.slate],
-      ["Phase 3 · enterprise rollout, self-service", "Months 6–12", 6, 12, HX.navy],
-    ];
-    bars.forEach((b, i) => {
-      const y = 1.95 + i * 0.5;
-      T(s, b[0], { x: 0.6, y, w: 2.35, h: 0.4, fontSize: 11, bold: true, valign: "middle" });
-      s.addShape(pres.shapes.RECTANGLE, { x: X(b[2]), y: y + 0.05, w: X(b[3]) - X(b[2]), h: 0.3, fill: { color: b[4] }, line: { color: b[4] } });
-      if (b[3] === 12) T(s, b[1], { x: X(b[2]) + 0.15, y, w: 2, h: 0.4, fontSize: 10, bold: true, color: C.background1, valign: "middle" });
-      else T(s, b[1], { x: X(b[3]) + 0.08, y, w: 1.4, h: 0.4, fontSize: 10, color: C.text2, valign: "middle" });
+    const s = content("Pitch", "Cost and business model", "PoC ≈ $49K (₹43 L); at scale, benefit ≈ 3.5× cost");
+    [["3.5×", "benefit ÷ cost"], [INR(653000), "net yearly benefit ($653K)"], ["~3.4 mo", "payback"]].forEach((k, i) => {
+      const x = 0.6 + i * 2.05;
+      box(s, { x, y: 1.6, w: 1.9, h: 1.25, fill: { color: HX.tealT }, line: { color: HX.tealT } });
+      T(s, k[0], { x, y: 1.68, w: 1.9, h: 0.6, fontSize: 26, bold: true, color: C.accent1, align: "center" });
+      T(s, k[1], { x, y: 2.3, w: 1.9, h: 0.45, fontSize: 11, color: C.text2, align: "center" });
     });
-    T(s, "Sustain and scale levers", { x: 0.6, y: 4.6, w: 6, h: 0.35, fontSize: 15, bold: true });
-    const lev = [
-      ["Technical", "Stateless agents on Kubernetes"],
-      ["Cost", "Small models for routine work"],
-      ["Knowledge", "Prompts versioned in Git"],
-      ["People", "Champions; new squad in < 1 week"],
-    ];
-    lev.forEach((l, i) => {
-      const x = 0.6 + i * 3.05;
-      box(s, { x, y: 5.0, w: 2.9, h: 1.55, fill: { color: HX.panel }, line: { color: HX.panel } });
-      T(s, l[0], { x: x + 0.15, y: 5.1, w: 2.6, h: 0.3, fontSize: 13, bold: true, color: C.accent1 });
-      T(s, l[1], { x: x + 0.15, y: 5.45, w: 2.6, h: 1.0, fontSize: 14, color: C.text2 });
+    const cr = [["PoC (8 wks, 2 squads)", 49200], ["Client share (50%)", 24600], ["Run cost / yr (10 squads)", 261000], ["Modelled benefit / yr", 914000], ["Net benefit / yr", 653000]];
+    s.addTable([[hdr("Item", { fontSize: 12.5 }), hdr("USD", { align: "right", fontSize: 12.5 }), hdr("INR", { align: "right", fontSize: 12.5 })]]
+      .concat(cr.map((r, i) => { const f = { fill: { color: i === 4 ? HX.tealT : i % 2 ? HX.panel : "FFFFFF" } }; const usd = r[1] >= 1e5 ? "$" + Math.round(r[1] / 1000) + "K" : "$" + (r[1] / 1000).toFixed(1) + "K";
+        return [cell(r[0], Object.assign({ fontSize: 13, bold: i === 4 }, f)), cell(usd, Object.assign({ fontSize: 13, align: "right", bold: i === 4 }, f)), cell(INR(r[1]), Object.assign({ fontSize: 13, align: "right", bold: true, color: HX.teal }, f))]; })),
+      { x: 0.6, y: 3.1, w: 6.05, colW: [3.25, 1.3, 1.5], rowH: 0.5, border: { type: "solid", pt: 0.5, color: HX.line } });
+    T(s, "How we sell it", { x: 7.1, y: 1.6, w: 5.6, h: 0.4, fontSize: 16, bold: true });
+    const bm = [["Free story audit", "1 day · 50 stories"], ["Assessment", "2 wks · $15K (" + INR(15000) + ")"], ["Co-funded PoC", "8 wks · 50/50"], ["Managed service", "$3.5K (" + INR(3500) + ") / squad / month"], ["Enterprise CoE", "multi-year, IP reuse"]];
+    bm.forEach((b, i) => {
+      const y = 2.15 + i * 0.66;
+      s.addShape(pres.shapes.OVAL, { x: 7.1, y, w: 0.42, h: 0.42, fill: { color: i === 3 ? HX.teal : HX.tealT }, line: { color: HX.teal, width: 0.75 } });
+      T(s, String(i + 1), { x: 7.1, y, w: 0.42, h: 0.42, fontSize: 13, bold: true, align: "center", valign: "middle", color: i === 3 ? C.background1 : C.accent1 });
+      T(s, b[0], { x: 7.7, y: y + 0.04, w: 2.1, h: 0.34, fontSize: 14, bold: true });
+      T(s, b[1], { x: 9.8, y: y + 0.04, w: 2.9, h: 0.34, fontSize: 12.5, color: C.text2 });
     });
+    box(s, { x: 7.1, y: 5.55, w: 5.6, h: 0.9, fill: { color: HX.panel }, line: { color: HX.panel } });
+    T(s, "10 squads: client pays $420K (" + INR(420000) + ") and keeps $494K (" + INR(494000) + ") net · Zensar margin ≈ 38% · 10–15% of fees tied to KPIs", { x: 7.3, y: 5.55, w: 5.3, h: 0.9, fontSize: 12, valign: "middle" });
+    src(s, "Indicative figures; ₹88 = US$1. Benefit = defects caught earlier + QA and developer productivity. Validated against the client baseline in the PoC.", 6.65);
   }
 
-  /* ============ 15. COST & ROI ============ */
+  /* 10. COMPETITIVE + ASK */
   {
-    const s = content("Commitment and commercials", "Cost analysis", "PoC ≈ $49K (₹43 L); at scale, benefit ≈ 3.5× cost");
-    const poc = [["People: 1 architect, 2 AI QE eng., 0.5 lead", 42000], ["LLM usage (~30M tokens, 5× buffer)", 1500], ["Cloud: K8s, DB, vector store", 1200], ["Tool licences (OSS + client tools)", 0], ["Contingency (10%)", 4500]];
-    const fc = (t, o) => cell(t, Object.assign({ fontSize: 11, align: "right" }, o));
-    const pd = [[hdr("PoC cost: 8 weeks, 2 squads"), hdr("USD", { align: "right" }), hdr("INR", { align: "right" })]]
-      .concat(poc.map((r, i) => { const f = { fill: { color: i % 2 ? HX.panel : "FFFFFF" } }; return [cell(r[0], Object.assign({ fontSize: 11 }, f)), fc("$" + r[1].toLocaleString("en-US"), f), fc(r[1] ? INR(r[1]) : "₹0", f)]; }))
-      .concat([[cell("Total PoC (client 50% ≈ $24.6K / ₹21.6 L)", { bold: true, fontSize: 11, fill: { color: HX.tealT } }), fc("$49,200", { bold: true, fill: { color: HX.tealT } }), fc(INR(49200), { bold: true, fill: { color: HX.tealT } })]]);
-    s.addTable(pd, { x: 0.6, y: 1.65, w: 5.6, colW: [3.5, 1.0, 1.1], rowH: 0.36, border: { type: "solid", pt: 0.5, color: HX.line } });
-    const run = [["Platform & CoE team (0.5 arch, 2 eng, 0.25 lead)", 198], ["LLM usage (100 engineers)", 24], ["Cloud infrastructure", 24], ["Training & change management", 15]];
-    const rd = [[hdr("Year-1 run cost: 10 squads, ~100 eng."), hdr("USD", { align: "right" }), hdr("INR", { align: "right" })]]
-      .concat(run.map((r, i) => { const f = { fill: { color: i % 2 ? HX.panel : "FFFFFF" } }; return [cell(r[0], Object.assign({ fontSize: 11 }, f)), fc("$" + r[1] + "K", f), fc(INR(r[1] * 1000), f)]; }))
-      .concat([[cell("Total annual run cost", { bold: true, fontSize: 11, fill: { color: HX.panel } }), fc("$261K", { bold: true, fill: { color: HX.panel } }), fc(INR(261000), { bold: true, fill: { color: HX.panel } })]]);
-    s.addTable(rd, { x: 0.6, y: 4.4, w: 5.6, colW: [3.5, 1.0, 1.1], rowH: 0.34, border: { type: "solid", pt: 0.5, color: HX.line } });
-    s.addChart(pres.charts.BAR, [{ name: "USD K", labels: ["Run cost", "Defect cost avoided", "QA productivity", "Dev productivity"], values: [261, 390, 337, 187] }], {
-      x: 6.5, y: 1.6, w: 4.0, h: 4.9, barDir: "col", chartColors: [HX.slate, HX.teal, HX.teal, HX.teal],
-      showTitle: true, title: "Year 1 at 10 squads (USD K; ₹8.04 Cr benefit vs ₹2.30 Cr cost)", titleFontSize: 12, titleColor: HX.navy, titleFontFace: "+mn-lt",
-      showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HX.navy, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: '"$"0"K"',
-      catAxisLabelColor: HX.slate, catAxisLabelFontSize: 10, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, barGapWidthPct: 50,
-    });
-    [["3.5×", "benefit ÷ run cost"], ["$653K", "net annual benefit (" + INR(653000) + ")"], ["~3.4 mo", "payback period"]].forEach((k, i) => {
-      box(s, { x: 10.75, y: 1.65 + i * 1.6, w: 1.95, h: 1.45, fill: { color: HX.panel }, line: { color: HX.panel } });
-      T(s, k[0], { x: 10.85, y: 1.75 + i * 1.6, w: 1.75, h: 0.6, fontSize: 24, bold: true, color: C.accent1, align: "center" });
-      T(s, k[1], { x: 10.85, y: 2.38 + i * 1.6, w: 1.75, h: 0.6, fontSize: 11, color: C.text2, align: "center" });
-    });
-    src(s, "Benefit model: 160 defects shifted earlier × $1.5K + 15 production incidents avoided × $10K; 30% of QA effort (25 × $45K); 5% of developer effort (75 × $50K). INR at an assumed ₹88 = US$1. Assumptions in appendix A2.", 6.68);
-  }
-
-  /* ============ 16. BUSINESS MODEL ============ */
-  pres.addSection({ title: "Market and close" });
-  {
-    const s = content("Market and close", "Business model", "Business model: free audit → PoC → managed service per squad");
-    const st = [["Free story audit", "1 day · 50 stories", "Shows defects in the client's own backlog"], ["Assessment", "2 wks · $15K (" + INR(15000) + ")", "Maturity review + KPI baseline"], ["Co-funded PoC", "8 wks · $49K (" + INR(49200) + ")", "2 squads, agreed exit criteria"],
-      ["Managed Quality Service", "$3.5K (" + INR(3500) + ") / squad / mo", "Platform + agents + LLM + CoE"], ["Enterprise CoE", "Multi-year", "Rollout, IP reuse across accounts"]];
-    st.forEach((c, i) => {
-      const x = 0.6 + i * 2.44;
-      s.addShape(pres.shapes.CHEVRON, { x, y: 1.65, w: 2.4, h: 0.75, fill: { color: i === 3 ? HX.teal : HX.tealT }, line: { color: i === 3 ? HX.teal : HX.tealT } });
-      T(s, c[0], { x: x + 0.35, y: 1.65, w: 1.75, h: 0.75, fontSize: 12, bold: true, valign: "middle", align: "center", color: i === 3 ? C.background1 : C.text1 });
-      T(s, c[1], { x: x + 0.1, y: 2.5, w: 2.2, h: 0.3, fontSize: 11.5, bold: true, color: C.accent1, align: "center" });
-      T(s, c[2], { x: x + 0.1, y: 2.8, w: 2.2, h: 0.5, fontSize: 10.5, color: C.text2, align: "center" });
-    });
-    T(s, "Unit economics: 10 squads, year 1 (₹88 = US$1)", { x: 0.6, y: 3.6, w: 6, h: 0.35, fontSize: 15, bold: true });
-    const ue = [["Client pays (10 × $3.5K × 12)", "$420K · " + INR(420000)], ["Zensar delivery cost", "$261K · " + INR(261000)], ["Zensar gross margin (≈ 38%)", "$159K · " + INR(159000)], ["Client modelled benefit", "$914K · " + INR(914000)], ["Client net benefit", "$494K · " + INR(494000)], ["Fees linked to outcomes", "10–15% at risk / gain-share"]];
-    s.addTable(ue.map((r, i) => [cell(r[0], { fontSize: 12, fill: { color: i % 2 ? HX.panel : "FFFFFF" } }), cell(r[1], { fontSize: 12, bold: true, align: "right", fill: { color: i % 2 ? HX.panel : "FFFFFF" } })]),
-      { x: 0.6, y: 4.0, w: 5.9, colW: [3.6, 2.3], rowH: 0.42, border: { type: "solid", pt: 0.5, color: HX.line } });
-    T(s, "Why it works for both sides", { x: 7.0, y: 3.6, w: 5.7, h: 0.35, fontSize: 15, bold: true });
-    const why = [["Client", "Pays for outcomes, not seats"], ["Zensar", "Recurring revenue + reusable IP"],
-      ["Flywheel", "More squads → better patterns"], ["Pull-through", "Opens QE, DevOps, cloud deals"]];
-    why.forEach((w, i) => {
-      const y = 4.05 + i * 0.62;
-      T(s, w[0], { x: 7.0, y, w: 1.4, h: 0.5, fontSize: 12.5, bold: true, color: C.accent1 });
-      T(s, w[1], { x: 8.4, y, w: 4.3, h: 0.55, fontSize: 14, color: C.text2 });
-    });
-  }
-
-  /* ============ 17. COMPETITIVE ============ */
-  {
-    const s = content("Market and close", "Competitive landscape", "Others cover one slice; zenB-0 covers the full loop");
+    const s = content("Pitch", "Competition and next step", "Others cover one slice; zenB-0 covers the full loop");
     const Y = ["Yes", HX.greenT, HX.green], P = ["Partial", HX.amberT, HX.amber], N = ["No", "FFFFFF", "9AA3B2"];
-    const cols = ["Capability", "zenB-0 (Zensar)", "GitHub Copilot", "Tricentis", "mabl / Testim", "Qodo / Diffblue", "SonarQube"];
-    const m = [
-      ["Requirement quality check before coding", Y, P, P, N, N, N],
-      ["Developer / unit test generation", Y, Y, N, N, Y, N],
-      ["API, contract and integration tests", Y, P, Y, Y, N, N],
-      ["UI automation and self-healing", P, N, Y, Y, N, N],
-      ["Hallucination gate and AI audit trail", Y, P, P, P, P, P],
-      ["Tool-agnostic, tamper-evident evidence", Y, N, P, N, N, P],
-      ["Production incident → regression test", Y, N, N, N, N, N],
-      ["Proven at enterprise scale", P, Y, Y, Y, P, Y],
-    ];
-    const data = [cols.map((c, i) => hdr(c, { align: i ? "center" : "left", fontSize: 11, fill: { color: i === 1 ? HX.teal : HX.navy } }))]
-      .concat(m.map(r => [cell(r[0], { fontSize: 11 })].concat(r.slice(1).map((v, j) => cell(v[0], { align: "center", fontSize: 10.5, bold: j === 0, color: v[2], fill: { color: v[1] } })))))
-      .concat([[cell("Pricing model", { fontSize: 11, bold: true }), ...["Outcome-linked service", "Per-seat licence", "Enterprise licence", "Subscription", "Per-seat / licence", "Edition / LOC"].map((t, j) => cell(t, { align: "center", fontSize: 10, bold: j === 0, color: HX.slate }))]]);
-    s.addTable(data, { x: 0.6, y: 1.6, w: 12.1, colW: [3.4, 1.55, 1.45, 1.4, 1.4, 1.45, 1.45], rowH: 0.34, border: { type: "solid", pt: 0.5, color: HX.line } });
-    const lead = ["Whole lifecycle in one closed loop", "Orchestrates existing tools, no lock-in", "Trust Layer + hash-chained evidence", "Commercially accountable for outcomes"];
-    const lag = ["Product maturity: PoC vs established products", "No no-code / visual-AI test authoring yet", "Fewer prebuilt connectors", "Needs client data access and change management"];
-    [[0.6, "Where we lead", lead, HX.greenT, C.accent3], [6.75, "Where we lag, and how we close it", lag, HX.amberT, C.accent2]].forEach(([x, h, items, f, c]) => {
-      box(s, { x, y: 5.2, w: 5.95, h: 1.45, fill: { color: f }, line: { color: f } });
-      T(s, h, { x: x + 0.2, y: 5.27, w: 5.6, h: 0.3, fontSize: 13, bold: true, color: c });
-      T(s, items.map((t, j) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < items.length - 1 } })), { x: x + 0.2, y: 5.6, w: 5.6, h: 1.0, fontSize: 11, color: C.text2 });
+    const cols = ["Capability", "zenB-0", "Copilot", "Tricentis", "mabl", "Qodo", "SonarQube"];
+    const m = [["Requirement check before coding", Y, P, P, N, N, N], ["Unit / API / contract tests", Y, P, P, P, P, N], ["UI automation, self-healing", P, N, Y, Y, N, N],
+      ["Hallucination gate + audit", Y, P, P, P, P, P], ["Tamper-proof, tool-agnostic evidence", Y, N, P, N, N, P], ["Production → new tests", Y, N, N, N, N, N], ["Proven at enterprise scale", P, Y, Y, Y, P, Y]];
+    s.addTable([cols.map((c, i) => hdr(c, { align: i ? "center" : "left", fontSize: 12, fill: { color: i === 1 ? HX.teal : HX.navy } }))]
+      .concat(m.map(r => [cell(r[0], { fontSize: 12.5 })].concat(r.slice(1).map((v, j) => cell(v[0], { align: "center", fontSize: 12, bold: j === 0, color: v[2], fill: { color: v[1] } }))))),
+      { x: 0.6, y: 1.55, w: 12.1, colW: [4.1, 1.4, 1.3, 1.3, 1.3, 1.3, 1.4], rowH: 0.38, border: { type: "solid", pt: 0.5, color: HX.line } });
+    const boxes = [[0.6, "We lead", ["Full requirement → production loop", "Orchestrates tools, no lock-in"], HX.greenT, C.accent3],
+      [4.7, "We lag (and fix in PoC)", ["Product maturity", "Fewer prebuilt connectors"], HX.amberT, C.accent2]];
+    boxes.forEach(([x, h, items, f, c]) => {
+      box(s, { x, y: 4.85, w: 3.9, h: 1.65, fill: { color: f }, line: { color: f } });
+      T(s, h, { x: x + 0.2, y: 4.95, w: 3.5, h: 0.35, fontSize: 15, bold: true, color: c });
+      T(s, bullets(items), { x: x + 0.2, y: 5.35, w: 3.5, h: 1.05, fontSize: 13, color: C.text2, paraSpaceAfter: 4 });
     });
-    src(s, "Close the gap: integrate with Copilot, Tricentis and SonarQube as evidence sources, and harden connectors during the PoC. Based on public product information, Dec 2026; verify before client use.", 6.72);
-  }
-
-  /* ============ 18. CLOSE ============ */
-  {
-    const s = content("Market and close", "Next steps", "Our ask: approve a co-funded 8-week PoC on two squads");
-    const steps = [["Week 0", "Free story audit", "We run 50 backlog stories through zenB-0 and share the findings"], ["Week 1", "Access and AI policy sign-off", "Tool access, data-handling terms, model-hosting choice"], ["Week 2", "Kickoff and baseline", "KPI extraction from Jira/CI; agents configured for two squads"]];
-    steps.forEach((st, i) => {
-      const y = 1.75 + i * 1.45;
-      box(s, { x: 0.6, y, w: 6.6, h: 1.25, fill: { color: i === 0 ? HX.tealT : HX.panel }, line: { color: i === 0 ? HX.tealT : HX.panel } });
-      T(s, st[0], { x: 0.8, y: y + 0.15, w: 1.3, h: 0.4, fontSize: 14, bold: true, color: C.accent1 });
-      T(s, st[1], { x: 2.1, y: y + 0.15, w: 4.9, h: 0.4, fontSize: 15, bold: true });
-      T(s, st[2], { x: 2.1, y: y + 0.58, w: 4.9, h: 0.55, fontSize: 12, color: C.text2 });
-    });
-    T(s, "Team zenB-0", { x: 7.8, y: 1.75, w: 4.9, h: 0.4, fontSize: 16, bold: true });
-    const team = [["Deepak Warude", "Engagement lead · business model"], ["Tejas Ghoti", "Solution architect · agent platform"], ["Sharvil Barhanpure", "Shift-left delivery · demo"], ["Kishor", "AI security · evidence"], ["Abhishek", "Measures · commercials"]];
-    team.forEach((m, i) => {
-      const y = 2.3 + i * 0.78;
-      s.addShape(pres.shapes.OVAL, { x: 7.8, y, w: 0.55, h: 0.55, fill: { color: HX.tealT }, line: { color: HX.teal, width: 0.75 } });
-      T(s, m[0].split(" ").map(p => p[0]).join(""), { x: 7.8, y, w: 0.55, h: 0.55, fontSize: 12, bold: true, color: C.accent1, align: "center", valign: "middle" });
-      T(s, m[0], { x: 8.55, y: y - 0.02, w: 4.1, h: 0.3, fontSize: 13.5, bold: true });
-      T(s, m[1], { x: 8.55, y: y + 0.27, w: 4.1, h: 0.3, fontSize: 11.5, color: C.text2 });
-    });
-    T(s, "Thank you. Questions welcome.", { x: 0.6, y: 6.25, w: 6.6, h: 0.4, fontSize: 16, bold: true, color: C.accent1 });
-  }
-
-  /* ============ APPENDIX ============ */
-  pres.addSection({ title: "Appendix" });
-  {
-    const s = content("Appendix", "Appendix A1", "scale0: the AIOps engine we reuse as the Learn-Right agent and the orchestration core");
-    s.addImage({ path: SHOTS + "/scale0-arch.jpeg", x: 0.6, y: 1.6, w: 7.4, h: 4.16, shadow: shadow(), altText: "scale0 closed-loop GitOps architecture" });
-    T(s, "Reused as-is", { x: 8.4, y: 1.6, w: 4.3, h: 0.35, fontSize: 15, bold: true, color: C.accent1 });
-    T(s, ["LangGraph state machine with conditional routers", "Threat / DoS circuit-breaker node", "Feasibility gate → human handoff (Jira + e-mail)", "MongoDB audit tracker and Next.js dashboard", "Aider worker: AI edits → validated PR (GitOps)"].map((t, j, a) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < a.length - 1 } })),
-      { x: 8.4, y: 2.0, w: 4.3, h: 1.9, fontSize: 12, color: C.text2, paraSpaceAfter: 3 });
-    T(s, "Extended for zenB-0", { x: 8.4, y: 4.05, w: 4.3, h: 0.35, fontSize: 15, bold: true, color: C.accent2 });
-    T(s, ["New shift-left agents (requirement, design, test)", "Retry loop restored to 3 strikes (currently 1)", "Ledger upgraded to a SHA-256 hash chain", "Client-tenant model gateway and RAG"].map((t, j, a) => ({ text: t, options: { bullet: { indent: 12 }, breakLine: j < a.length - 1 } })),
-      { x: 8.4, y: 4.45, w: 4.3, h: 1.5, fontSize: 12, color: C.text2, paraSpaceAfter: 3 });
-    src(s, "Source: github.com/tejasghoti/scale0");
-  }
-  {
-    const s = content("Appendix", "Appendix A2", "Cost and benefit assumptions behind the ROI model");
-    const a = [
-      ["Rates (blended, monthly)", "Architect $8K (₹7.0 L) · AI QE engineer $5.5K (₹4.8 L) · delivery lead $6K (₹5.3 L; 0.5 FTE = $3K)"],
-      ["PoC scope", "2 squads (~20 engineers) · 8 weeks · ~80 stories · ~400 pull requests"],
-      ["LLM tokens", "~40K tokens per story, ~60K per PR → ~30M tokens in PoC at ~$5 per 1M blended, with a 5× buffer → $1.5K"],
-      ["Scale scope", "10 squads · ~100 engineers (25 QA, 75 developers)"],
-      ["Defect cost delta", "Late fix (SIT/UAT) ≈ $1.8K vs early ≈ $0.3K → $1.5K saved × 160 defects shifted earlier = $240K"],
-      ["Production incidents", "30 per year × 50% avoided × $10K = $150K"],
-      ["QA productivity", "25 QA × $45K loaded × 30% saved on design, automation and reporting = $337K"],
-      ["Developer productivity", "75 developers × $50K loaded × 5% (unit tests, less rework) = $187K"],
-      ["Commercials", "$3.5K (₹3.1 L) per squad per month · Zensar co-funds 50% of the PoC · FX assumption ₹88 = US$1"],
-    ];
-    s.addTable([[hdr("Item"), hdr("Assumption")]].concat(a.map((r, i) => [cell(r[0], { bold: true, fontSize: 12, fill: { color: i % 2 ? HX.panel : "FFFFFF" } }), cell(r[1], { fontSize: 12, fill: { color: i % 2 ? HX.panel : "FFFFFF" } })])),
-      { x: 0.6, y: 1.6, w: 12.1, colW: [2.9, 9.2], rowH: 0.5, border: { type: "solid", pt: 0.5, color: HX.line } });
-    src(s, "All values are indicative, in USD with INR at ₹88 = US$1, and replaced by client data during the PoC baseline.", 6.6);
+    box(s, { x: 8.8, y: 4.85, w: 3.9, h: 1.65, fill: { color: HX.teal }, line: { color: HX.teal } });
+    T(s, "Our ask", { x: 9.0, y: 4.95, w: 3.5, h: 0.35, fontSize: 15, bold: true, color: C.background1 });
+    T(s, "Approve a co-funded 8-week PoC on two squads, starting with a free story audit.", { x: 9.0, y: 5.35, w: 3.5, h: 1.05, fontSize: 14, color: C.background1 });
+    T(s, "Based on public product information, Dec 2026.", { x: 0.6, y: 6.62, w: 8, h: 0.25, fontSize: 9, italic: true, color: C.accent5 });
   }
 
   await pres.writeFile({ fileName: OUT });
